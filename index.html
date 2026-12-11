@@ -364,11 +364,11 @@ details[open] .chev { transform: rotate(180deg); }
     <!-- How AI changes the job (Growth and Data tracks) -->
     <section id="jobmap" class="hidden">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-forest">How AI changes the job</h2>
+            <h2 id="jobmapTitle" class="text-3xl sm:text-4xl font-extrabold text-forest">How AI changes the job</h2>
             <p id="jobmapIntro" class="mt-3 text-lg text-muted max-w-3xl leading-relaxed"></p>
             <div class="mt-10 bg-white rounded-[1.75rem] border border-line overflow-hidden">
                 <div class="hidden md:grid grid-cols-[1.1fr_1.5fr_1.5fr] gap-6 px-6 sm:px-8 py-4 bg-forest text-white text-sm font-semibold">
-                    <span>Area of the job</span>
+                    <span id="jobmapCol">Area of the job</span>
                     <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-saffron"></i>AI can take over</span>
                     <span class="flex items-center gap-2"><i data-lucide="user-round" class="w-4 h-4 text-saffron"></i>You still own</span>
                 </div>
@@ -582,12 +582,37 @@ const NEWS = [
 ];
 
 /* ---------------------------------------------------------------------
-   HOW AI CHANGES THE JOB — shown at the top of the Growth and Data track pages
+   HOW AI CHANGES THE JOB — shown at the top of each track page
    areas: each part of the job → what AI can take over, what you still own
    expand: where to grow with the time AI frees up
    --------------------------------------------------------------------- */
 const JOB_MAP = {
+  "ai-general": {
+    title: "How AI changes everyday work",
+    intro: "Most office jobs share the same ten kinds of work. AI can now do the first draft of most of them. Checking, deciding and building relationships stay with you.",
+    areas: [
+      { area: "Email & messages", ai: "Draft replies, shorten long threads and adjust the tone", human: "Decide what to say and keep relationships personal" },
+      { area: "Meetings", ai: "Take notes, list decisions and draft follow-up tasks", human: "Lead the discussion and agree who does what" },
+      { area: "Writing documents", ai: "Turn rough notes into a clear first draft", human: "Own the argument and check every fact" },
+      { area: "Reading & research", ai: "Summarise long reports and find the relevant sections", human: "Judge which sources to trust and what matters for you" },
+      { area: "Presentations", ai: "Suggest a storyline and draft slides and visuals", human: "Choose the one message and present it with confidence" },
+      { area: "Spreadsheets & numbers", ai: "Write formulas, build tables and spot patterns", human: "Check the numbers and explain what they mean" },
+      { area: "Planning & to-dos", ai: "Break projects into steps and draft timelines", human: "Set priorities and make trade-offs" },
+      { area: "Translation & languages", ai: "Translate and adapt between English and local languages", human: "Make sure it sounds natural and fits the culture" },
+      { area: "Admin & repeated tasks", ai: "Sort files, fill forms and run routine steps", human: "Approve anything that sends, pays or deletes" },
+      { area: "Decisions & judgement", ai: "Lay out options, pros and cons", human: "Make the call and take responsibility" }
+    ],
+    expand: [
+      { title: "Do more thinking work", text: "Use the time AI saves on drafts for planning, problem-solving and improving how your team works." },
+      { title: "Learn a new skill faster", text: "Use AI as a patient tutor for data, design or a new language, with real tasks from your job." },
+      { title: "Take on bigger projects", text: "With routine work handled, volunteer for projects that stretch you and get you noticed." },
+      { title: "Build stronger relationships", text: "Spend more time with customers, colleagues and partners. That's work AI can't do for you." },
+      { title: "Become the AI go-to person", text: "Share prompts and workflows with your team. Helping others adopt AI is a career skill in itself." },
+      { title: "Improve quality, not just speed", text: "Use saved time to check, test and polish your work so it stands out." }
+    ]
+  },
   "ai-growth": {
+    title: "How AI changes the job",
     intro: "Growth marketing splits into ten areas. AI can now do much of the production work in each one. The judgement, taste and accountability stay with you.",
     areas: [
       { area: "Customer & market research", ai: "Summarise reviews, surveys, call notes and competitor pages in minutes", human: "Talk to real customers and decide which insights matter" },
@@ -611,6 +636,7 @@ const JOB_MAP = {
     ]
   },
   "ai-data": {
+    title: "How AI changes the job",
     intro: "Data analytics splits into ten areas. AI is fast at writing code and drafting summaries. Knowing which question to ask, and whether the answer is right, is still your job.",
     areas: [
       { area: "Framing the business question", ai: "Suggest angles, hypotheses and the metrics to check", human: "Understand the real decision and who needs the answer" },
@@ -1664,6 +1690,9 @@ const FEATURED_VIDEOS = [
     $('#jobmapLink').classList.toggle('hidden', !m);
     if (!m) return;
     $('#jobmapIntro').textContent = m.intro;
+    $('#jobmapCol').textContent = currentTrack === 'ai-general' ? 'Type of work' : 'Area of the job';
+    $('#jobmapTitle').textContent = m.title || 'How AI changes the job';
+    $('#jobmapLink').textContent = m.title || 'How AI changes the job';
     $('#jobmapRows').innerHTML = m.areas.map(r => `
       <div class="grid grid-cols-1 md:grid-cols-[1.1fr_1.5fr_1.5fr] gap-2 md:gap-6 px-6 sm:px-8 py-5">
         <p class="font-display text-base font-bold text-forest">${r.area}</p>
