@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -352,6 +353,7 @@ details[open] .chev { transform: rotate(180deg); }
     <!-- Sticky section nav -->
     <div class="sticky top-[4.5rem] z-30 bg-paper/95 backdrop-blur border-b border-line">
         <nav class="subnav max-w-7xl mx-auto px-5 sm:px-8 h-14 flex items-center gap-1.5 overflow-x-auto text-sm font-semibold" aria-label="On this page">
+            <a href="#jobmap" id="jobmapLink" class="px-4 py-2 rounded-full text-muted hover:text-forest whitespace-nowrap">How AI changes the job</a>
             <a href="#learn" class="px-4 py-2 rounded-full text-muted hover:text-forest whitespace-nowrap">Lessons</a>
             <a href="#practice" class="px-4 py-2 rounded-full text-muted hover:text-forest whitespace-nowrap">Exercises</a>
             <a href="#interview" class="px-4 py-2 rounded-full text-muted hover:text-forest whitespace-nowrap">Interview questions</a>
@@ -359,8 +361,26 @@ details[open] .chev { transform: rotate(180deg); }
         </nav>
     </div>
 
+    <!-- How AI changes the job (Growth and Data tracks) -->
+    <section id="jobmap" class="hidden">
+        <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-forest">How AI changes the job</h2>
+            <p id="jobmapIntro" class="mt-3 text-lg text-muted max-w-3xl leading-relaxed"></p>
+            <div class="mt-10 bg-white rounded-[1.75rem] border border-line overflow-hidden">
+                <div class="hidden md:grid grid-cols-[1.1fr_1.5fr_1.5fr] gap-6 px-6 sm:px-8 py-4 bg-forest text-white text-sm font-semibold">
+                    <span>Area of the job</span>
+                    <span class="flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-saffron"></i>AI can take over</span>
+                    <span class="flex items-center gap-2"><i data-lucide="user-round" class="w-4 h-4 text-saffron"></i>You still own</span>
+                </div>
+                <div id="jobmapRows" class="divide-y divide-line"></div>
+            </div>
+            <h3 class="mt-16 text-2xl sm:text-3xl font-extrabold text-forest">Where to grow with the time AI frees up</h3>
+            <div id="jobmapExpand" class="mt-8 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+        </div>
+    </section>
+
     <!-- Lessons -->
-    <section id="learn">
+    <section id="learn" class="border-t border-line">
         <div class="max-w-4xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
             <h2 class="text-3xl sm:text-4xl font-extrabold text-forest">Lessons</h2>
             <p class="mt-3 text-lg text-muted">Short and practical. Each one ends with something to try today.</p>
@@ -372,8 +392,9 @@ details[open] .chev { transform: rotate(180deg); }
     <section id="practice" class="bg-white border-y border-line">
         <div class="max-w-7xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
             <h2 class="text-3xl sm:text-4xl font-extrabold text-forest">Exercises</h2>
-            <p class="mt-3 text-lg text-muted">Real scenarios with data and a worked solution. Try it yourself before you look.</p>
-            <div id="exerciseGrid" class="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+            <p class="mt-3 text-lg text-muted">Download the data, work on it yourself, then check the answer and mark it done. New exercises are added regularly.</p>
+            <div id="exerciseProgress" class="mt-8 max-w-md"></div>
+            <div id="exerciseGrid" class="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
         </div>
     </section>
 
@@ -381,7 +402,7 @@ details[open] .chev { transform: rotate(180deg); }
     <section id="interview">
         <div class="max-w-4xl mx-auto px-5 sm:px-8 py-16 lg:py-20">
             <h2 class="text-3xl sm:text-4xl font-extrabold text-forest">Interview questions</h2>
-            <p class="mt-3 text-lg text-muted">What you're likely to be asked for these roles, what the interviewer is really testing, and a model answer.</p>
+            <p class="mt-3 text-lg text-muted">Short scenarios you could be asked in an interview, with a sample answer for each.</p>
             <div id="qaList" class="mt-10 space-y-4"></div>
         </div>
     </section>
@@ -481,9 +502,9 @@ const TRACKS = {
     page: "ai-essentials.html",
     icon: "sparkles",
     color: "saffron",
-    tagline: "How AI tools actually work, how to prompt them well, and how to use them safely at work.",
+    tagline: "Learn the AI tools, prompting habits and skills that make you faster at any job — no technical background needed.",
     forWho: "Anyone who wants to use AI confidently — no technical background needed",
-    topics: ["How LLMs work", "Prompting that works", "Choosing AI tools", "Using AI safely"]
+    topics: ["A 7-day AI starter plan", "Brief AI like a teammate", "Read long documents fast", "Use AI safely at work"]
   },
   "ai-growth": {
     title: "AI for Growth Marketing",
@@ -491,9 +512,9 @@ const TRACKS = {
     page: "ai-growth-marketing.html",
     icon: "trending-up",
     color: "sage",
-    tagline: "Use AI to test more creatives, find better audiences and lower your cost per customer.",
+    tagline: "See which parts of growth marketing AI can take over, which stay human, and how to use the time you win back.",
     forWho: "Performance marketers, growth leads, founders running their own ads",
-    topics: ["AI creative testing", "Audience research", "Lead scoring & CRM", "Measuring AI campaigns"]
+    topics: ["What AI replaces vs what you own", "Creative testing & AI visuals", "Localising for Southeast Asia", "SEO in the AI-search era"]
   },
   "ai-data": {
     title: "AI for Data Analytics",
@@ -501,9 +522,9 @@ const TRACKS = {
     page: "ai-data-analytics.html",
     icon: "database",
     color: "aqua",
-    tagline: "Write SQL, Python and DAX faster with AI — and know how to check that the answer is right.",
+    tagline: "Let AI write the SQL, Python and formulas — and learn how to check the answer and turn it into decisions.",
     forWho: "Data & business analysts, marketers moving into analytics, BI developers",
-    topics: ["AI-assisted SQL", "Python EDA with AI", "AI inside BI tools", "Verify AI output"]
+    topics: ["What AI replaces vs what you own", "AI-assisted SQL & Python", "Copilot-ready dashboards", "Forecasting & storytelling"]
   }
 };
 
@@ -561,166 +582,495 @@ const NEWS = [
 ];
 
 /* ---------------------------------------------------------------------
-   LESSONS — learning materials on each track page (always free = SEO)
+   HOW AI CHANGES THE JOB — shown at the top of the Growth and Data track pages
+   areas: each part of the job → what AI can take over, what you still own
+   expand: where to grow with the time AI frees up
+   --------------------------------------------------------------------- */
+const JOB_MAP = {
+  "ai-growth": {
+    intro: "Growth marketing splits into ten areas. AI can now do much of the production work in each one. The judgement, taste and accountability stay with you.",
+    areas: [
+      { area: "Customer & market research", ai: "Summarise reviews, surveys, call notes and competitor pages in minutes", human: "Talk to real customers and decide which insights matter" },
+      { area: "Positioning & messaging", ai: "Draft value propositions and messaging options for each audience", human: "Choose the positioning and own the brand voice" },
+      { area: "Creative production", ai: "Generate ad angles, copy variants, images, video scripts and resizes", human: "Set the creative strategy, check taste and keep the brand safe" },
+      { area: "Localisation for SEA", ai: "First-draft translation and adaptation for each market", human: "Native review for tone, culture and local slang" },
+      { area: "Paid media buying", ai: "Platform AI handles bidding, targeting and placements", human: "Set goals, budgets and guardrails, and feed it the right conversion data" },
+      { area: "Landing pages & CRO", ai: "Audit pages, write variants and suggest test ideas", human: "Prioritise tests and decide what ships" },
+      { area: "Lifecycle, CRM & email", ai: "Score leads, personalise messages and trigger follow-ups", human: "Design the journey and protect the customer relationship" },
+      { area: "SEO & AI search", ai: "Research topics, draft outlines and fix technical issues", human: "Add first-hand expertise and original data that AI can't invent" },
+      { area: "Reporting & analytics", ai: "Pull numbers, build summaries and flag anomalies", human: "Interpret the why and decide what to do next" },
+      { area: "Strategy & stakeholders", ai: "Prepare scenarios, plans and draft decks", human: "Make the call, align people and take responsibility" }
+    ],
+    expand: [
+      { title: "Run 3–5x more experiments", text: "Spend the hours AI saves on testing more angles, offers and audiences every week." },
+      { title: "Own the full funnel", text: "Go beyond one channel: own the path from first ad to repeat purchase, including CRM and retention." },
+      { title: "Launch more markets", text: "With AI-assisted localisation, test Vietnam, Indonesia or Malaysia without a new team for each." },
+      { title: "Win AI search visibility", text: "Make sure AI assistants mention your brand. It's a new channel few teams own yet." },
+      { title: "Build first-party data", text: "Quizzes, communities and CRM data improve every AI tool you use, and competitors can't copy them." },
+      { title: "Automate your own workflows", text: "Turn repeated tasks like weekly reports and lead alerts into simple AI workflows." }
+    ]
+  },
+  "ai-data": {
+    intro: "Data analytics splits into ten areas. AI is fast at writing code and drafting summaries. Knowing which question to ask, and whether the answer is right, is still your job.",
+    areas: [
+      { area: "Framing the business question", ai: "Suggest angles, hypotheses and the metrics to check", human: "Understand the real decision and who needs the answer" },
+      { area: "Data collection & cleaning", ai: "Write cleaning scripts and detect duplicates, gaps and odd values", human: "Decide what is an error and what is a real business event" },
+      { area: "SQL querying", ai: "Write, explain and optimise queries from a plain-language request", human: "Know the data model and check joins, filters and totals" },
+      { area: "Python & exploratory analysis", ai: "Write pandas code, charts and first-pass findings", human: "Choose the right cut and spot when a pattern is misleading" },
+      { area: "Spreadsheet work", ai: "Build formulas, pivots and lookups, and explain other people's files", human: "Design a sheet others can trust and maintain" },
+      { area: "Dashboards & BI", ai: "Generate measures, visuals and natural-language Q&A", human: "Decide what to show, define metrics once and keep it simple" },
+      { area: "Statistics & experiments", ai: "Run tests and explain the results", human: "Design the test properly and judge practical significance" },
+      { area: "Forecasting & modelling", ai: "Build baseline forecasts and simple predictive models", human: "Sense-check assumptions and explain the uncertainty" },
+      { area: "Storytelling & presenting", ai: "Draft executive summaries, slides and chart titles", human: "Pick the one message that changes a decision" },
+      { area: "Data quality & governance", ai: "Monitor anomalies and document tables and metrics", human: "Own privacy, access and the definition of truth" }
+    ],
+    expand: [
+      { title: "Move from reporting to decisions", text: "Spend less time pulling numbers and more time recommending what the business should do." },
+      { title: "Learn the business deeply", text: "Domain knowledge (marketing, finance, operations) is what makes your analysis valuable." },
+      { title: "Own experimentation", text: "Become the person who designs and reads A/B tests for the whole team." },
+      { title: "Add forecasting to your toolkit", text: "With AI help, simple forecasts and churn models are now within reach of any analyst." },
+      { title: "Build self-serve data", text: "Clean semantic models let everyone ask questions safely, and AI in BI tools depends on them." },
+      { title: "Become the AI-quality checker", text: "Teams need someone who can tell when AI analysis is wrong. That's a career in itself." }
+    ]
+  }
+};
+
+/* ---------------------------------------------------------------------
+   LESSONS — learning materials on each track page (always free)
+   aiDoes / youDo: optional "AI does / you do" split shown in the lesson
    video: a search term on your YouTube channel (or a full YouTube URL)
    --------------------------------------------------------------------- */
 const LESSONS = [
-  // ---------------- AI for Growth Marketing ----------------
+  /* ================= AI ESSENTIALS ================= */
   {
-    track: "ai-growth", minutes: 6,
-    title: "AI-powered creative testing",
-    intro: "Most CPL gains come from testing genuinely different creative angles — and AI makes producing those angles almost free.",
+    track: "ai-general", minutes: 5,
+    title: "Your first 7 days with AI at work",
+    intro: "Don't start by trying every tool. Pick one assistant and use it on a real task every day for a week, so it becomes a habit rather than a novelty.",
     points: [
-      "Ask AI for angles, not finished ads: pain, aspiration, proof, authority, convenience, urgency.",
-      "Choose the 3 most different angles, not the 3 best-written ones.",
-      "Test one variable per ad set (hook OR visual OR audience) so you know why something won.",
-      "Name ads by what they test, e.g. ANG-proof_HOOK-02, and keep a simple test log."
+      "Day 1–2: use AI to rewrite one email and summarise one long document.",
+      "Day 3–4: ask it to help plan a task, such as a project outline or a meeting agenda.",
+      "Day 5–6: give it real data (a small table) and ask for three insights.",
+      "Day 7: write down which tasks saved you time, and repeat those next week."
     ],
-    tryThis: "Take your best-performing ad and ask an AI for 6 alternative angles for the same offer. Launch the two most different ones next week.",
-    video: "creative testing"
-  },
-  {
-    track: "ai-growth", minutes: 7,
-    title: "Audience & market research with AI",
-    intro: "AI can turn reviews, comments and sales-call notes into clear customer insights in minutes — if you give it real data.",
-    points: [
-      "Paste real inputs (reviews, survey answers, chat logs) instead of asking AI to 'imagine' your customer.",
-      "Ask for themes with counts and example quotes, so you can check them.",
-      "For SEA markets, ask for differences by country and language — Vietnam, Singapore and Indonesia buy differently.",
-      "Turn each insight into a testable ad angle or landing-page headline."
-    ],
-    tryThis: "Export 50 recent customer reviews, ask AI to group the top 5 reasons people buy, and compare them with your current ad messages.",
-    video: "audience research"
-  },
-  {
-    track: "ai-growth", minutes: 6,
-    title: "AI in the funnel: lead scoring & CRM automation",
-    intro: "Cheap leads are worthless if sales can't reach them fast. Automation and scoring protect your ad spend.",
-    points: [
-      "Score leads on fit (who they are) and intent (what they did) — start simple with 4–6 rules.",
-      "Speed-to-lead matters: alert sales instantly on hot leads, auto-nurture the rest.",
-      "Feed CRM outcomes (qualified, won) back to ad platforms so their AI optimises for customers, not form fills.",
-      "Review the scoring monthly against actual closed deals."
-    ],
-    tryThis: "List the 3 fields that best predict a closed deal in your CRM. Make them required or add them as a qualifying question on your form.",
-    video: "lead scoring HubSpot"
-  },
-  {
-    track: "ai-growth", minutes: 8,
-    title: "Measuring AI-driven campaigns",
-    intro: "Automated campaign types like Meta Advantage+ and Google Performance Max are powerful but opaque. Your measurement has to be stronger than their reporting.",
-    points: [
-      "Judge campaigns on CAC and revenue from your CRM, not platform-reported conversions.",
-      "Use holdout or geo tests to see what the campaign actually adds (incrementality).",
-      "Watch for cannibalisation: automated campaigns love taking credit for brand searches.",
-      "Start tracking AI visibility — whether AI assistants and AI search mention your brand."
-    ],
-    tryThis: "Compare last month's platform-reported conversions with CRM-confirmed customers for each campaign. Note any gap over 20%.",
-    video: "campaign measurement"
-  },
-
-  // ---------------- AI Essentials ----------------
-  {
-    track: "ai-general", minutes: 6,
-    title: "How LLMs actually work (in plain language)",
-    intro: "Knowing what's happening under the hood explains both why AI is so useful and why it sometimes makes things up.",
-    points: [
-      "A large language model predicts the most likely next words based on patterns it learned — it doesn't look facts up in a database.",
-      "That's why it can sound confident and still be wrong: this is called a hallucination.",
-      "The context window is how much text it can consider at once. Give it your actual data inside that window.",
-      "Models have a knowledge cutoff, so for recent facts use a tool with web search or paste the source in."
-    ],
-    tryThis: "Ask an AI a question about your own company it can't know. Notice whether it admits it doesn't know or invents an answer.",
-    video: "how AI works"
-  },
-  {
-    track: "ai-general", minutes: 7,
-    title: "Prompting that works: Role + Data + Rules + Format",
-    intro: "Most bad AI output comes from vague prompts. A simple 4-part structure fixes most of it.",
-    points: [
-      "Role: who the AI is and who will read the result.",
-      "Data: paste the real material — table, email, notes.",
-      "Rules: what it must and must not do (e.g. 'use only the numbers provided').",
-      "Format: length, structure, tone. Then iterate: 'make it shorter', 'give 3 options'."
-    ],
-    tryThis: "Rewrite the last prompt you used at work with all four parts and compare the two answers.",
-    video: "prompting"
+    tryThis: "Block 15 minutes on your calendar every day this week called 'AI practice' and use it on one real task.",
+    video: "AI at work"
   },
   {
     track: "ai-general", minutes: 6,
-    title: "Choosing the right AI tool for the job",
-    intro: "There are three kinds of AI tools at work: chat assistants, AI built into the apps you already use, and automations or agents that do tasks for you.",
+    title: "Brief AI like a new teammate",
+    intro: "AI does its best work when you brief it the way you'd brief a smart new colleague: background, goal, material and what good looks like.",
     points: [
-      "Chat assistants: best for thinking, drafting and analysing one-off tasks.",
-      "AI inside your apps (email, docs, BI, CRM): best when the data already lives there.",
-      "Automations and agents: best for repeated, rule-based tasks — but need the most checking.",
-      "Test tools on 5 real tasks from your job, not on demos."
+      "Background: who you are, who the output is for and why it matters.",
+      "Goal: the one thing the output must achieve.",
+      "Material: paste the real data, notes or document. Never make the AI guess.",
+      "Good looks like: an example, a length, a tone, a format."
     ],
-    tryThis: "List 5 tasks you repeat every week. Mark each as chat, in-app AI, automation — or 'keep doing it myself'.",
+    tryThis: "Take a prompt you used this week and rewrite it with all four parts. Compare the two answers.",
+    video: "AI brief"
+  },
+  {
+    track: "ai-general", minutes: 6,
+    title: "The Role + Data + Rules + Format framework",
+    intro: "A simple four-part structure that works for analysis, writing and reporting, and stops most AI mistakes before they happen.",
+    points: [
+      "Role: 'You are a sales analyst writing for the Head of Sales.'",
+      "Data: paste the table or text and say what it contains.",
+      "Rules: 'Use only numbers in the data. Say \"not in data\" if something is missing.'",
+      "Format: 'One headline and 3 bullets, max 80 words.' Then refine in follow-up messages."
+    ],
+    tryThis: "Save the four-part template in a note so you can paste it whenever you start a new task.",
+    video: "prompt framework"
+  },
+  {
+    track: "ai-general", minutes: 5,
+    title: "Match the AI tool to the task",
+    intro: "Instead of asking 'which AI is best?', ask 'what kind of task is this?'. Five task types cover most of office work.",
+    points: [
+      "Write and rewrite: any main assistant works well.",
+      "Analyse data: use an assistant that can read files and run calculations.",
+      "Research: use a tool that shows its sources, so you can check them.",
+      "Visuals and automation: use specialist tools only when the task repeats every week."
+    ],
+    tryThis: "List your 5 most common tasks and label each one: write, analyse, research, visual or automate.",
     video: "AI tools"
   },
   {
     track: "ai-general", minutes: 6,
-    title: "Using AI safely at work",
-    intro: "AI saves time only if it doesn't create new risks. Four habits keep you safe.",
+    title: "Read long documents in minutes, without missing what matters",
+    intro: "Reports, contracts and research papers take hours to read. AI can get you to the important parts fast, if you ask it to show where each point comes from.",
     points: [
-      "Never paste personal customer data or confidential numbers into tools your company hasn't approved.",
-      "Verify every number, name and claim before it leaves your hands.",
-      "Install AI plugins, extensions and 'skills' only from trusted sources — they can contain malware.",
-      "Be transparent with your team about where AI was used."
+      "Upload the document and ask for the 5 most important points, each with a page or section reference.",
+      "Ask targeted questions: 'What does this say about pricing?' rather than 'summarise this'.",
+      "Open the referenced sections yourself for anything you'll act on.",
+      "Turn the result into something useful: a one-page brief or a list of decisions."
     ],
-    tryThis: "Check your company's AI policy (or ask for one). Write down which tools are approved and what data you may use in them.",
-    video: "AI safety work"
+    tryThis: "Upload a report you've been meaning to read and ask: 'What are the 3 things I must know, with page numbers?'",
+    video: "summarise documents"
+  },
+  {
+    track: "ai-general", minutes: 5,
+    title: "Emails, meeting notes and messages that sound like you",
+    intro: "Everyday communication eats hours. AI can draft it, as long as it keeps your voice and the facts are yours.",
+    points: [
+      "Give AI 2–3 examples of your own writing so it learns your tone.",
+      "Write the key points yourself in rough bullets; let AI turn them into a clear message.",
+      "For meetings, ask for decisions, owners and deadlines, not a long transcript summary.",
+      "Read every draft before sending. Names, dates and numbers are where AI slips."
+    ],
+    tryThis: "Paste rough bullet points for an email you need to send today and ask AI to turn them into a clear, friendly message in your style.",
+    video: "AI email"
+  },
+  {
+    track: "ai-general", minutes: 6,
+    title: "Working in two languages with AI",
+    intro: "Many teams in Southeast Asia switch between English and a local language every day. AI is a strong partner for that, with a few habits.",
+    points: [
+      "Ask AI to adapt, not translate: 'Rewrite this for Vietnamese customers in a friendly tone.'",
+      "Use AI to polish your English for reports and emails, then check it still says what you mean.",
+      "Keep a glossary of your company's key terms so translations stay consistent.",
+      "Have a native speaker review anything customers will see."
+    ],
+    tryThis: "Take one message you wrote in Vietnamese (or your first language) and ask AI for a natural English version for your regional manager.",
+    video: "AI translation"
+  },
+  {
+    track: "ai-general", minutes: 6,
+    title: "When AI gets it wrong: 5 checks before you hit send",
+    intro: "AI predicts likely words; it doesn't know what's true. A short checklist catches most mistakes.",
+    points: [
+      "Numbers: does every number match your source?",
+      "Names and dates: are people, products and deadlines correct?",
+      "Claims: is anything stated that isn't in your material? Ask the AI where it came from.",
+      "Logic and tone: does the conclusion follow, and would you say it this way?"
+    ],
+    tryThis: "Take an AI answer you used recently and run the 5 checks. Note how many issues you find.",
+    video: "AI mistakes"
+  },
+  {
+    track: "ai-general", minutes: 6,
+    title: "From chat to automation: hand off repeated tasks",
+    intro: "The next step after chatting with AI is letting it handle repeated tasks for you, from weekly summaries to sorting files and collecting information.",
+    points: [
+      "Start with a task you repeat weekly that follows the same steps each time.",
+      "Write the steps down clearly, as if training a colleague. That becomes your instruction.",
+      "Let AI do the task while you watch the first few times, then check only the output.",
+      "Keep a human approval step for anything that sends, pays or deletes."
+    ],
+    tryThis: "Pick one weekly task and write its steps as a numbered list. That's the first draft of your automation.",
+    video: "AI automation"
+  },
+  {
+    track: "ai-general", minutes: 5,
+    title: "Using AI safely with company data",
+    intro: "AI saves time only if it doesn't create new risks. A few clear habits protect you and your company.",
+    points: [
+      "Know which AI tools your company has approved, and use those for work data.",
+      "Never paste customer personal data, passwords or confidential numbers into unapproved tools.",
+      "When you need help with data, share the structure and a few anonymised rows instead.",
+      "Install AI plugins and extensions only from sources you trust."
+    ],
+    tryThis: "Find (or ask for) your company's AI policy and write down the approved tools and what data you may use in them.",
+    video: "AI data privacy"
   },
 
-  // ---------------- AI for Data Analytics ----------------
+  /* ================= AI FOR GROWTH MARKETING ================= */
+  {
+    track: "ai-growth", minutes: 6,
+    title: "Customer research in an afternoon",
+    intro: "Great growth starts with knowing why people buy. AI turns raw customer feedback into clear themes fast.",
+    aiDoes: ["Group reviews, survey answers and sales-call notes into themes with counts", "Pull out exact phrases customers use", "Compare what customers say about you vs competitors"],
+    youDo: ["Collect real inputs, not imagined personas", "Talk to 3–5 customers to confirm the top themes"],
+    points: [
+      "Paste real data: reviews, chat logs, survey answers. Ask for themes with counts and example quotes.",
+      "Ask for the 'jobs' customers hire your product for, and the worries that stop them buying.",
+      "For SEA, ask for differences by country and language.",
+      "Turn every insight into a test: a new ad angle, headline or offer."
+    ],
+    tryThis: "Export 50 recent reviews. Prompt: 'Group these into the top 5 reasons people buy and top 3 complaints, with counts and 2 quotes each.'",
+    video: "customer research"
+  },
+  {
+    track: "ai-growth", minutes: 6,
+    title: "Positioning and messaging with AI as your sparring partner",
+    intro: "AI won't choose your positioning, but it's an excellent partner for testing and sharpening it.",
+    aiDoes: ["Draft value propositions for each audience", "Play the sceptical customer or competitor", "Rewrite the same message for different channels"],
+    youDo: ["Choose the positioning", "Own the brand voice and say no to generic claims"],
+    points: [
+      "Give AI your customer research, product facts and top 3 competitors.",
+      "Ask for 5 positioning options, each built on a different strength.",
+      "Ask it to attack each option as a sceptical buyer would.",
+      "Keep the winning message consistent across ads, landing page and sales scripts."
+    ],
+    tryThis: "Prompt: 'Here is our product and 3 competitors. Write 5 one-sentence positioning statements, then criticise each as a sceptical customer.'",
+    video: "positioning"
+  },
+  {
+    track: "ai-growth", minutes: 6,
+    title: "AI creative testing: from angles to variants",
+    intro: "Most CPL gains come from testing genuinely different angles, and AI makes producing them almost free.",
+    aiDoes: ["Generate distinct angles: pain, aspiration, proof, authority, convenience, urgency", "Write hook and copy variants for each angle", "Resize and adapt for each placement"],
+    youDo: ["Pick the most different angles to test", "Judge brand fit and read the results"],
+    points: [
+      "Ask for angles, not finished ads, and pick the 3 most different ones.",
+      "Test one variable per ad set (hook OR visual OR audience) so you know why something won.",
+      "Name ads by what they test, e.g. ANG-proof_HOOK-02, and keep a simple test log.",
+      "Judge winners on cost per customer, not just CPL."
+    ],
+    tryThis: "Take your best ad and ask AI for 6 new angles for the same offer. Launch the two most different ones next week.",
+    video: "creative testing"
+  },
+  {
+    track: "ai-growth", minutes: 7,
+    title: "AI images and video for ads: fast, on-brand, safe",
+    intro: "AI can now produce ad visuals and short videos. Used well, it lets small teams test like big ones.",
+    aiDoes: ["Generate product scenes, backgrounds and variations", "Write UGC-style video scripts and storyboards", "Create many sizes and formats from one concept"],
+    youDo: ["Keep real products and claims accurate", "Check faces, text and hands for errors and protect brand trust"],
+    points: [
+      "Use AI visuals for testing concepts fast, then invest in production for proven winners.",
+      "Keep real product photos for anything showing what the customer actually gets.",
+      "Follow platform rules on AI-generated content and disclose where required.",
+      "Never create fake testimonials or fake people endorsing your product."
+    ],
+    tryThis: "Write 3 UGC-style 15-second scripts with AI for one product, then film the best one yourself on a phone.",
+    video: "AI video ads"
+  },
+  {
+    track: "ai-growth", minutes: 6,
+    title: "Localise campaigns for Southeast Asia with AI",
+    intro: "Each SEA market speaks and buys differently. AI makes the first draft of localisation fast, but native review is essential.",
+    aiDoes: ["Translate and adapt copy for Vietnamese, Bahasa, Malay and more", "Suggest local cultural references and holidays", "Adjust tone from formal to casual"],
+    youDo: ["Get a native speaker to review before launch", "Decide which markets and offers to test"],
+    points: [
+      "Ask AI to adapt, not translate: 'Rewrite this for young parents in Ho Chi Minh City.'",
+      "Give it local context: price points, payment methods, popular channels (Zalo, Shopee, TikTok).",
+      "Plan around local moments: Tết, Ramadan, Hari Raya, 11.11, 12.12.",
+      "Always have a native speaker review. Literal translations hurt trust."
+    ],
+    tryThis: "Ask AI to adapt your best English ad for Vietnam and Indonesia, then ask one native speaker for each to rate it out of 10.",
+    video: "localisation"
+  },
+  {
+    track: "ai-growth", minutes: 6,
+    title: "Landing pages and CRO with AI",
+    intro: "AI can audit a landing page in minutes and suggest tests, which makes conversion work faster and more systematic.",
+    aiDoes: ["Audit a page for clarity, trust and friction", "Write headline and section variants", "Turn heatmap or survey notes into test ideas"],
+    youDo: ["Prioritise tests by impact and effort", "Make sure the page stays honest and on-brand"],
+    points: [
+      "Paste your page copy (or a screenshot) and ask: 'What would stop a first-time visitor from converting?'",
+      "Ask for 5 headline variants, each built on a different benefit.",
+      "Score test ideas on impact, confidence and ease (ICE) before building.",
+      "Check significance before calling a winner."
+    ],
+    tryThis: "Ask AI to audit your main landing page as a sceptical first-time visitor and list the top 5 fixes.",
+    video: "landing page"
+  },
+  {
+    track: "ai-growth", minutes: 6,
+    title: "Lifecycle and CRM: lead scoring and personalised follow-up",
+    intro: "Cheap leads are worthless if nobody follows up well. AI helps score leads and personalise every message.",
+    aiDoes: ["Score leads on fit and intent", "Draft personalised emails, WhatsApp and Zalo messages", "Trigger instant alerts for hot leads"],
+    youDo: ["Design the customer journey", "Review scoring against real closed deals every month"],
+    points: [
+      "Start simple: 4–6 scoring rules based on fit (who they are) and intent (what they did).",
+      "Speed matters: alert sales instantly on hot leads and auto-nurture the rest.",
+      "Send CRM outcomes (qualified, won) back to ad platforms so their AI optimises for customers.",
+      "Keep messages human: AI drafts, but the tone should sound like your brand."
+    ],
+    tryThis: "List the 3 CRM fields that best predict a closed deal. Make them required, or ask them as a qualifying question on your form.",
+    video: "lead scoring HubSpot"
+  },
+  {
+    track: "ai-growth", minutes: 7,
+    title: "SEO in the AI-search era: get mentioned by AI assistants",
+    intro: "More people now ask AI assistants instead of searching. Being cited in those answers is a new growth channel.",
+    aiDoes: ["Research questions your customers ask", "Draft outlines and FAQs", "Spot technical SEO issues"],
+    youDo: ["Add first-hand experience, original data and real examples", "Build mentions on trusted sites"],
+    points: [
+      "Write content that answers real questions clearly, with original numbers or examples AI can cite.",
+      "Make sure your brand is described consistently across your site, reviews and directories.",
+      "Track AI visibility: ask assistants about your category and note whether you're mentioned.",
+      "Use search console data to see how your pages appear in AI search features where available."
+    ],
+    tryThis: "Ask 3 AI assistants: 'What are the best [your category] options in [your city]?' Note who gets mentioned and why.",
+    video: "SEO AI search"
+  },
+  {
+    track: "ai-growth", minutes: 8,
+    title: "Measuring AI-run campaigns: trust, but verify",
+    intro: "Automated campaign types like Meta Advantage+ and Google Performance Max are powerful but opaque. Your measurement has to be stronger than their reporting.",
+    aiDoes: ["Optimise bids, audiences and placements", "Report platform conversions"],
+    youDo: ["Judge on CAC and revenue from your own CRM", "Run holdout or geo tests to measure real lift"],
+    points: [
+      "Compare platform-reported conversions with CRM-confirmed customers every month.",
+      "Separate brand from non-brand demand: automated campaigns love taking credit for brand searches.",
+      "Use holdout or geo tests to see what the campaign actually adds (incrementality).",
+      "Feed better signals: offline conversions and lead quality, not just form fills."
+    ],
+    tryThis: "Compare last month's platform conversions with CRM customers per campaign. Flag any gap over 20%.",
+    video: "campaign measurement"
+  },
+  {
+    track: "ai-growth", minutes: 7,
+    title: "Build your AI growth stack and win back 5 hours a week",
+    intro: "The biggest win isn't one tool. It's automating the weekly tasks that eat your time, then reinvesting that time in growth.",
+    aiDoes: ["Draft the weekly performance report from your data", "Send alerts when CPL or conversion rate moves", "Summarise meetings and turn them into tasks"],
+    youDo: ["Decide what to automate first", "Spend the saved time on experiments and strategy"],
+    points: [
+      "List every task you repeat weekly and how long it takes.",
+      "Automate the top 2 first, usually reporting and lead follow-up.",
+      "Keep a human check on anything a customer or your boss will see.",
+      "Track the hours saved and what you did with them. That's your story for your next promotion."
+    ],
+    tryThis: "Time yourself on this week's reporting. Then write a prompt that drafts it from your data table and compare.",
+    video: "marketing automation"
+  },
+
+  /* ================= AI FOR DATA ANALYTICS ================= */
+  {
+    track: "ai-data", minutes: 6,
+    title: "From business question to analysis plan",
+    intro: "The most valuable analytics skill is asking the right question. AI is a great thinking partner for turning a vague request into a clear plan.",
+    aiDoes: ["Suggest hypotheses and the metrics to check", "Draft an analysis plan step by step", "List the data you'll need"],
+    youDo: ["Find out the real decision behind the request", "Agree the plan with the stakeholder before you start"],
+    points: [
+      "Ask the stakeholder: 'What decision will you make with this?'",
+      "Give AI the question and your available tables, and ask for 3–5 hypotheses.",
+      "Turn the hypotheses into a short plan: metric, cut, data source, expected result.",
+      "Send the plan for a quick yes before spending hours on queries."
+    ],
+    tryThis: "Take your latest analysis request and ask AI: 'What are 5 possible explanations, and what data would confirm each?'",
+    video: "analysis plan"
+  },
+  {
+    track: "ai-data", minutes: 6,
+    title: "Clean messy data with AI in minutes",
+    intro: "Cleaning takes most of an analyst's time. AI can write the cleaning steps, as long as you decide what counts as an error.",
+    aiDoes: ["Detect duplicates, blanks, odd formats and outliers", "Write cleaning code in Python, SQL or spreadsheet formulas", "Standardise names, dates and categories"],
+    youDo: ["Decide what's an error and what's a real event", "Keep a record of every change you made"],
+    points: [
+      "Show AI the column names and 10 sample rows, never the full sensitive file.",
+      "Ask for a data-quality report first, then the cleaning code.",
+      "Check row counts before and after every step.",
+      "Save the cleaning script so you can rerun it next month."
+    ],
+    tryThis: "Paste 10 anonymised rows of a messy export and ask: 'List every data-quality issue you see and write pandas code to fix them.'",
+    video: "data cleaning"
+  },
   {
     track: "ai-data", minutes: 7,
     title: "AI-assisted SQL: write faster, check smarter",
     intro: "AI writes SQL quickly, but it doesn't know your data. Your job shifts from typing to specifying and verifying.",
+    aiDoes: ["Write queries from a plain-language request", "Explain and optimise existing queries", "Translate between SQL dialects"],
+    youDo: ["Describe tables and joins precisely", "Check joins, filters and totals against a trusted number"],
     points: [
-      "Give the AI your table names, columns and how tables join — plus one sample row.",
-      "Ask for the query AND a line-by-line explanation.",
+      "Give AI your table names, columns and how tables join, plus one sample row.",
+      "Ask for the query and a line-by-line explanation.",
       "Watch for join fan-out: joining before aggregating silently multiplies totals.",
-      "Verify against a number you already trust (yesterday's total, a dashboard figure)."
+      "Verify against a number you already trust, such as a dashboard figure."
     ],
-    tryThis: "Ask AI to write a query you've already written by hand. Compare results row by row and note what it got wrong.",
+    tryThis: "Ask AI to write a query you've already written by hand. Compare the results row by row.",
     video: "SQL"
   },
   {
     track: "ai-data", minutes: 6,
     title: "Python EDA with AI as your pair programmer",
     intro: "Let AI write the pandas code for exploratory analysis while you focus on the questions and the checks.",
+    aiDoes: ["Write code for summaries, charts and group-bys", "Explain errors and fix bugs", "Suggest next cuts to explore"],
+    youDo: ["Decide which patterns matter", "Spot when a pattern is caused by bad data"],
     points: [
-      "Start every analysis with shape, dtypes, missing values and duplicates — ask AI for that code first.",
-      "Ask it to explain assumptions (e.g. how it treats nulls or outliers).",
+      "Start every analysis with shape, data types, missing values and duplicates.",
+      "Ask AI to explain its assumptions, such as how it treats nulls or outliers.",
       "Plot before you conclude: distributions often reveal data problems.",
-      "Keep the notebook readable — you'll need to explain it to a stakeholder."
+      "Keep the notebook readable. You'll need to explain it to someone."
     ],
     tryThis: "Load any CSV and ask AI for a 10-line data-quality check. Run it and list every issue it finds.",
     video: "Python pandas"
   },
   {
-    track: "ai-data", minutes: 6,
-    title: "AI inside BI tools (Copilot and friends)",
-    intro: "BI tools now let people ask questions in plain language. The quality of the answers depends on how well your data model is built.",
+    track: "ai-data", minutes: 5,
+    title: "Spreadsheet superpowers: formulas, pivots and lookups",
+    intro: "Most business data still lives in spreadsheets. AI can write the formula you've been searching for and explain other people's files.",
+    aiDoes: ["Write formulas from a plain description", "Explain complex formulas line by line", "Suggest pivot tables and charts"],
+    youDo: ["Design a sheet others can understand", "Test formulas on a few rows you can check by hand"],
     points: [
-      "Use clear, business-friendly names: 'Customer Acquisition Cost', not 'cac_v2_final'.",
-      "Add descriptions to tables, columns and measures — AI reads them.",
-      "Define key measures once (CPL, CAC, ROAS) so AI doesn't invent its own versions.",
-      "Keep a small set of tested 'golden questions' to check the AI's answers after each change."
+      "Describe your columns and the result you want: 'Column B is date, C is channel, D is spend…'.",
+      "Ask for the formula and a plain explanation.",
+      "Prefer clear formulas (XLOOKUP, SUMIFS) over clever nested ones.",
+      "Add a notes tab explaining how the sheet works."
+    ],
+    tryThis: "Find the most confusing formula in a shared spreadsheet and ask AI to explain it in plain English.",
+    video: "Excel Google Sheets"
+  },
+  {
+    track: "ai-data", minutes: 6,
+    title: "Copilot-ready dashboards: AI inside BI tools",
+    intro: "BI tools now let people ask questions in plain language. The quality of the answers depends on how well your data model is built.",
+    aiDoes: ["Answer natural-language questions", "Generate measures and visuals", "Summarise what changed on a dashboard"],
+    youDo: ["Build a clean model with clear names", "Define key metrics once so everyone gets the same answer"],
+    points: [
+      "Use business-friendly names: 'Customer Acquisition Cost', not 'cac_v2_final'.",
+      "Add descriptions to tables, columns and measures. AI reads them.",
+      "Define CPL, CAC and ROAS once as measures so AI doesn't invent its own versions.",
+      "Keep a set of 'golden questions' with known answers to test after each change."
     ],
     tryThis: "Pick your main dashboard. Rename the 5 most cryptic fields and add a one-line description to each.",
-    video: "Power BI"
+    video: "Power BI Copilot"
+  },
+  {
+    track: "ai-data", minutes: 6,
+    title: "A/B tests and statistics with AI, and what to double-check",
+    intro: "AI can run a significance test in seconds. Knowing whether the test was designed properly is still your job.",
+    aiDoes: ["Run the test and calculate p-values and confidence intervals", "Explain results in plain language", "Estimate the sample size you need"],
+    youDo: ["Check sample size, test length and that nothing else changed", "Judge whether the lift is worth acting on"],
+    points: [
+      "Decide the success metric and sample size before the test starts.",
+      "Don't stop the test as soon as it looks significant.",
+      "Ask AI to show the method and code so you can check the maths.",
+      "Report the range of likely impact, not just 'it won'."
+    ],
+    tryThis: "Give AI the numbers from a past A/B test and ask it to explain the result to a marketing manager in 3 sentences.",
+    video: "A/B testing"
+  },
+  {
+    track: "ai-data", minutes: 7,
+    title: "Simple forecasting with AI help",
+    intro: "Forecasting used to need a data scientist. With AI help, any analyst can build a useful baseline forecast.",
+    aiDoes: ["Write forecasting code (trend, seasonality)", "Compare a few simple methods", "Chart the forecast with a range"],
+    youDo: ["Choose sensible assumptions (promotions, holidays, budget changes)", "Explain the uncertainty to stakeholders"],
+    points: [
+      "Start simple: last year's pattern plus trend often beats a complex model.",
+      "Include known events like Tết, 11.11 or a planned budget increase.",
+      "Always show a range, not a single number.",
+      "Compare the forecast with actuals every month and adjust."
+    ],
+    tryThis: "Give AI 24 months of sales by month and ask for a 6-month forecast with a low, expected and high scenario.",
+    video: "forecasting"
+  },
+  {
+    track: "ai-data", minutes: 6,
+    title: "Turn analysis into a story leaders act on",
+    intro: "An analysis only matters if it changes a decision. AI can draft the summary; you choose the message.",
+    aiDoes: ["Draft an executive summary from your findings", "Suggest chart types and headline titles", "Shorten long explanations"],
+    youDo: ["Pick the one message that matters", "Tailor it to the audience and the decision"],
+    points: [
+      "Lead with the answer, then the evidence, then the recommendation.",
+      "Write chart titles as conclusions: 'Google Search has the lowest CAC', not 'CAC by channel'.",
+      "Ask AI to cut your summary to 5 sentences, then edit it in your own voice.",
+      "End with a clear next step and an owner."
+    ],
+    tryThis: "Paste your latest findings and ask AI: 'Write a 5-sentence summary for a CEO, starting with the recommendation.'",
+    video: "data storytelling"
   },
   {
     track: "ai-data", minutes: 5,
-    title: "Trust, but verify: checking AI analysis",
+    title: "Trust, but verify: checking AI analysis and protecting data",
     intro: "A fast wrong answer is worse than a slow right one. Use a short checklist on every AI-assisted analysis.",
+    aiDoes: ["Produce analysis quickly", "Document what it did when asked"],
+    youDo: ["Reconcile totals and sanity-check results", "Protect personal and confidential data"],
     points: [
       "Reconcile totals with a trusted source before looking at details.",
       "Check direction and size: does a +30% lift make business sense?",
-      "For tests, confirm sample size and significance before declaring a winner.",
+      "Never paste personal or confidential data into tools your company hasn't approved. Use the schema and a few anonymised rows.",
       "Write down what the AI did, so someone else can reproduce it."
     ],
     tryThis: "Take a recent AI-generated insight and trace one number back to the raw data.",
@@ -729,155 +1079,153 @@ const LESSONS = [
 ];
 
 /* ---------------------------------------------------------------------
-   PRACTICE EXERCISES
-   free: true = open to everyone; false = solution unlocks after registering
+   PRACTICE EXERCISES — 3 per track (add more later)
+   file: the dataset people download ({ name: "file.csv", text: "csv text" })
+   free: true = open to everyone; false = unlocks after registering
+   The order here is the order people work through them.
    --------------------------------------------------------------------- */
 const EXERCISES = [
-  // ---------------- AI for Growth Marketing ----------------
+  /* ================= AI ESSENTIALS ================= */
   {
-    id: "ex-ai-angles", track: "ai-growth", level: "Beginner", minutes: 20, free: true,
-    title: "Generate a creative testing matrix in one prompt",
-    scenario: "A preschool chain in Ho Chi Minh City needs fresh Facebook ad ideas for open-house sign-ups. Parents worry about safety, teacher quality and English exposure.",
+    id: "ex-brief", track: "ai-general", level: "Beginner", minutes: 20, free: true,
+    title: "Turn a vague request into a clear AI brief",
+    scenario: "Your manager messages you: \"can u check the sales data and tell me what's going on, maybe make a slide\". Download the sales file, then use any AI assistant to help you answer.",
+    file: { name: "monthly_sales_by_region.csv", text: "month,region,revenue_usd,orders,target_usd\n2026-01,Ho Chi Minh City,532000,1295,536000\n2026-02,Ho Chi Minh City,372000,892,388000\n2026-03,Ho Chi Minh City,456000,1059,454000\n2026-04,Ho Chi Minh City,477000,1156,468000\n2026-05,Ho Chi Minh City,469000,1141,482000\n2026-06,Ho Chi Minh City,473000,1112,497000\n2026-07,Ho Chi Minh City,478000,1149,512000\n2026-08,Ho Chi Minh City,524000,1229,527000\n2026-09,Ho Chi Minh City,517000,1208,543000\n2026-10,Ho Chi Minh City,565000,1377,559000\n2026-11,Ho Chi Minh City,582000,1350,576000\n2026-01,Hanoi,381000,918,395000\n2026-02,Hanoi,291000,692,284000\n2026-03,Hanoi,309000,748,329000\n2026-04,Hanoi,340000,794,336000\n2026-05,Hanoi,346000,801,342000\n2026-06,Hanoi,344000,783,349000\n2026-07,Hanoi,345000,808,356000\n2026-08,Hanoi,368000,858,363000\n2026-09,Hanoi,376000,879,370000\n2026-10,Hanoi,378000,918,378000\n2026-11,Hanoi,302000,721,385000\n2026-01,Da Nang,144000,345,153000\n2026-02,Da Nang,103000,246,109000\n2026-03,Da Nang,125000,296,126000\n2026-04,Da Nang,124000,297,128000\n2026-05,Da Nang,124000,283,130000\n2026-06,Da Nang,131000,305,132000\n2026-07,Da Nang,127000,294,134000\n2026-08,Da Nang,129000,306,136000\n2026-09,Da Nang,142000,330,138000\n2026-10,Da Nang,138000,320,140000\n2026-11,Da Nang,144000,332,142000" },
     tasks: [
-      "Write one prompt that makes an AI produce 6 different ad angles (not 6 versions of the same angle).",
-      "Each angle must include: the parent's worry it addresses, a hook line, a visual idea, and the CTA.",
-      "Pick the 3 angles you'd test first and explain why."
+      "Write down 3 questions you'd ask your manager before you start.",
+      "Write a brief for the AI using Role + Data + Rules + Format, then paste in the CSV.",
+      "Check 3 numbers in the AI's answer against the file yourself."
     ],
-    hints: ["Name the angle types you want (pain, aspiration, proof, convenience…)", "Ask for a table so ideas are easy to compare"],
+    hints: ["Who will see the slide, and what decision does it support?", "Add the rule: 'use only numbers in the data; say \"not in data\" if something is missing'."],
     solution: `
-<pre>You are a performance creative strategist for preschools in Vietnam.
-Audience: parents of 2–5 year olds within 3 km of our District 7 branch.
-Their top worries: child safety, teacher quality, English exposure.
-Goal: sign-ups for a Saturday open house.
-
-Create 6 ad angles. Each must use a DIFFERENT approach:
-pain-point, aspiration, social proof, authority, convenience, urgency.
-Return a table: Angle type | Parent worry addressed | Hook (max 12 words)
-| Visual idea | CTA.
-Rules: no invented statistics or awards; keep hooks natural for
-Vietnamese parents; write hooks in Vietnamese and English.</pre>
-      <p><b>Test first:</b> social proof (parent testimonial), authority (teacher credentials) and pain-point (safety). They hit the three biggest worries with clearly different angles, so the results tell you which worry drives sign-ups.</p>`
+      <p><b>Questions to ask first:</b> (1) Who is the slide for and what decision does it support? (2) Which period, compared with what: last month, target, last year? (3) Which matters most: revenue, orders or hitting target?</p>
+<pre>Role: You are a sales analyst preparing one slide for the Head of Sales.
+Data: monthly revenue, orders and target by region, Jan–Nov 2026 (CSV below).
+Task: Explain November performance vs October and vs target.
+Rules:
+- Use only numbers in the data. Write "not in data" if something is missing.
+- Give at most 3 insights, each with the number that supports it.
+Format: slide title (max 10 words), 3 bullets (max 20 words each),
+one suggested chart.
+If anything is unclear, ask me up to 3 questions first.</pre>
+      <p><b>Check the AI against these numbers:</b> November revenue was <b>$1,028,000</b>, down 4.9% from October and 6.8% below target.</p>
+      <table><tr><th>Region</th><th>Nov revenue</th><th>vs Oct</th><th>vs target</th></tr><tr><td>Ho Chi Minh City</td><td>$582,000</td><td>+3.0%</td><td>+1.0%</td></tr><tr><td>Hanoi</td><td>$302,000</td><td>-20.1%</td><td>-21.6%</td></tr><tr><td>Da Nang</td><td>$144,000</td><td>+4.3%</td><td>+1.4%</td></tr></table>
+      <p><b>The story:</b> Ho Chi Minh City and Da Nang beat target; <b>Hanoi fell about 20%</b> and caused the whole miss. A good slide title: "Hanoi drop caused November's miss; HCMC and Da Nang on track."</p>`
   },
   {
-    id: "ex-cac-vs-cpl", track: "ai-growth", level: "Beginner", minutes: 15, free: true,
-    title: "Which channel really wins? CPL vs CAC vs ROAS",
-    scenario: "Your manager wants to move budget to the channel with the cheapest leads. Each customer is worth $400 in first-year revenue.",
-    data: { columns: ["Channel", "Spend ($)", "Leads", "Customers"],
-            rows: [["Meta", "5,000", "500", "25"], ["Google Search", "4,000", "200", "32"], ["TikTok", "3,000", "600", "12"]] },
-    tasks: ["Calculate CPL, lead-to-customer rate, CAC and ROAS for each channel.", "Which channel would you scale, and which would you fix or cut?", "Write a 2-sentence reply to your manager."],
-    hints: ["CAC = Spend ÷ Customers", "ROAS = (Customers × $400) ÷ Spend"],
+    id: "ex-spot-hallucination", track: "ai-general", level: "Beginner", minutes: 10, free: false,
+    title: "Spot the mistakes in an AI summary",
+    scenario: "You asked an AI to summarise this week's lead results. Last week's total was 1,150 leads. Download the data and check the AI's summary line by line.",
+    file: { name: "leads_this_week.csv", text: "channel,spend_usd,leads,cpl_usd\nMeta,5000,500,10\nGoogle,4000,200,20\nTikTok,3000,600,5" },
+    tasks: [
+      "The AI wrote: \"Total leads grew 13% to 1,300. TikTok delivered the lowest CPL at $4, while Google's CPL improved 15% vs last week. Moving 30% of Google's budget to TikTok will reduce overall CPL to $7.\"",
+      "Mark every claim as correct, wrong, or not supported by the data.",
+      "Rewrite the summary correctly in two sentences."
+    ],
+    hints: ["Check every number against the file.", "Is there any last-week data per channel?"],
     solution: `
-      <table><tr><th>Channel</th><th>CPL</th><th>Lead→Cust</th><th>CAC</th><th>ROAS</th></tr>
-      <tr><td>Meta</td><td>$10</td><td>5%</td><td>$200</td><td>2.0x</td></tr>
-      <tr><td>Google Search</td><td>$20</td><td>16%</td><td>$125</td><td>3.2x</td></tr>
-      <tr><td>TikTok</td><td>$5</td><td>2%</td><td>$250</td><td>1.6x</td></tr></table>
-      <p><b>Scale Google Search.</b> Most expensive leads, cheapest customers. TikTok has the cheapest leads and the worst CAC — fix lead quality before adding budget.</p>
+      <p><b>Correct:</b> 500 + 200 + 600 = 1,300 leads; vs 1,150 that's +13%.</p>
+      <p><b>Wrong or unsupported:</b> (1) TikTok's CPL is <b>$5</b>, not $4. (2) "Google's CPL improved 15%": there's no last-week data per channel, so this was invented. (3) "Will reduce overall CPL to $7": a made-up forecast that assumes costs scale perfectly and ignores lead quality.</p>
+      <p><b>Rewrite:</b> "Leads grew 13% week over week to 1,300. TikTok had the lowest CPL ($5) and Google the highest ($20); check lead-to-customer rates before moving budget."</p>`
+  },
+  {
+    id: "ex-ai-weekly-report", track: "ai-general", level: "Intermediate", minutes: 25, free: false,
+    title: "Let AI draft your weekly report, without made-up numbers",
+    scenario: "Every Monday you spend 2 hours turning a KPI table into an update for leadership. Download this week's KPIs and build a prompt that drafts it for you.",
+    file: { name: "kpi_week_over_week.csv", text: "channel,spend_last_week,spend_this_week,leads_last_week,leads_this_week,customers_last_week,customers_this_week\nMeta,5000,5200,500,520,25,24\nGoogle Search,4000,4100,200,215,32,35\nTikTok,3000,3600,600,690,12,11\nEmail,300,300,90,88,9,10" },
+    tasks: [
+      "Write a reusable prompt with guardrails that stop invented numbers.",
+      "Run it on the file with any AI assistant.",
+      "Check the draft: is the biggest risk this week the one the AI highlighted?"
+    ],
+    hints: ["Ask it to show the source of every number.", "Work out cost per customer (spend ÷ customers) per channel yourself."],
+    solution: `
+<pre>Role: You are a marketing analyst writing for a CEO who reads on mobile.
+Data: last week vs this week by channel (CSV below).
+Rules:
+1. Use ONLY numbers in the data, or simple ratios of them. Never estimate.
+2. Show each ratio's inputs in brackets, e.g. CAC $216 [5,200 / 24].
+3. Changes under ±5% are "flat".
+Format: 1-line headline, then 3 bullets: biggest win, biggest risk,
+one recommended action. Max 120 words.</pre>
+      <p><b>What a correct draft should find</b> (cost per customer = spend ÷ customers):</p>
+      <table><tr><th>Channel</th><th>CAC last week</th><th>CAC this week</th><th>Change</th></tr><tr><td>Meta</td><td>$200</td><td>$217</td><td>+8%</td></tr><tr><td>Google Search</td><td>$125</td><td>$117</td><td>-6%</td></tr><tr><td>TikTok</td><td>$250</td><td>$327</td><td>+31%</td></tr><tr><td>Email</td><td>$33</td><td>$30</td><td>-10%</td></tr></table>
+      <p>Overall: spend +7%, leads +9%, customers 78 → 80, CAC $158 → $165.</p>
+      <p><b>Biggest risk: TikTok.</b> Spend rose 20% and leads rose, but customers fell from 12 to 11, so CAC jumped to about $327. <b>Biggest win:</b> Google Search, with more customers at a lower CAC. If the AI called TikTok a win because leads grew, it judged on the wrong metric.</p>`
+  },
+
+  /* ================= AI FOR GROWTH MARKETING ================= */
+  {
+    id: "ex-cac-vs-cpl", track: "ai-growth", level: "Beginner", minutes: 20, free: true,
+    title: "Which channel really wins? CPL vs CAC vs ROAS",
+    scenario: "Your manager wants to move budget to the channel with the cheapest leads. Each customer is worth $400 in first-year revenue. Download the campaign data and decide.",
+    file: { name: "campaign_results.csv", text: "channel,campaign,spend_usd,leads,customers\nMeta,Meta - Prospecting,2000,200,10\nMeta,Meta - Lookalike,1800,180,9\nMeta,Meta - Retargeting,1200,120,6\nGoogle Search,Google - Generic,1500,80,13\nGoogle Search,Google - Competitor,1500,70,11\nGoogle Search,Google - Brand,1000,50,8\nTikTok,TikTok - Spark Ads,1200,240,5\nTikTok,TikTok - In-feed,1000,200,4\nTikTok,TikTok - Lead Gen,800,160,3" },
+    tasks: [
+      "Total spend, leads and customers by channel (a pivot table works well).",
+      "Calculate CPL, lead-to-customer rate, CAC and ROAS for each channel.",
+      "Decide which channel to scale and which to fix, and write a 2-sentence reply to your manager."
+    ],
+    hints: ["CAC = spend ÷ customers", "ROAS = (customers × $400) ÷ spend"],
+    solution: `
+      <table><tr><th>Channel</th><th>Spend</th><th>CPL</th><th>Lead→Cust</th><th>CAC</th><th>ROAS</th></tr>
+      <tr><td>Meta</td><td>$5,000</td><td>$10</td><td>5%</td><td>$200</td><td>2.0x</td></tr>
+      <tr><td>Google Search</td><td>$4,000</td><td>$20</td><td>16%</td><td>$125</td><td>3.2x</td></tr>
+      <tr><td>TikTok</td><td>$3,000</td><td>$5</td><td>2%</td><td>$250</td><td>1.6x</td></tr></table>
+      <p><b>Scale Google Search.</b> It has the most expensive leads but the cheapest customers. TikTok has the cheapest leads and the worst CAC, so fix lead quality before adding budget.</p>
       <p><b>Reply:</b> "TikTok's leads are cheapest, but only 2% become customers, so each customer costs $250 vs $125 on Google. I recommend shifting budget toward Google and testing lead-quality fixes on TikTok first."</p>`
   },
   {
     id: "ex-funnel-diagnosis", track: "ai-growth", level: "Intermediate", minutes: 20, free: false,
-    title: "Funnel detective: find the broken stage",
-    scenario: "Appointments dropped by a third this week. The team wants to regenerate all creatives with AI. Before they do, find where the funnel actually broke.",
-    data: { columns: ["Stage", "Last week", "This week"],
-            rows: [["Impressions", "200,000", "210,000"], ["Clicks", "4,000", "4,100"], ["Leads", "400", "410"], ["MQLs", "300", "205"], ["Appointments", "120", "80"], ["Show-ups", "60", "40"]] },
-    tasks: ["Calculate the stage-to-stage conversion rate for both weeks.", "Identify the stage where performance broke.", "List 3 likely causes and what you would check first."],
-    hints: ["Compare rates, not volumes", "If clicks and leads are stable, creatives are probably fine"],
+    title: "Funnel detective: find what broke",
+    scenario: "Appointments dropped by a third this week and the team wants to regenerate all creatives with AI. Download the funnel data, split by placement, and find what actually broke.",
+    file: { name: "funnel_by_placement.csv", text: "week,placement,impressions,clicks,leads,mqls,appointments,show_ups\nLast week,Feed & Stories,200000,4000,400,300,120,60\nThis week,Feed & Stories,140000,2600,260,190,75,37\nThis week,Audience Network,70000,1500,150,15,5,3" },
+    tasks: [
+      "Calculate stage-to-stage conversion rates for last week and this week.",
+      "Find the stage where performance broke, then find which placement caused it.",
+      "Recommend what to do, and say whether new creatives would help."
+    ],
+    hints: ["Compare rates, not volumes.", "Look at lead → MQL for each placement separately."],
     solution: `
-      <table><tr><th>Step</th><th>Last week</th><th>This week</th></tr>
+      <table><tr><th>Step</th><th>Last week</th><th>This week (total)</th></tr>
       <tr><td>CTR</td><td>2.0%</td><td>1.95%</td></tr>
       <tr><td>Click → Lead</td><td>10.0%</td><td>10.0%</td></tr>
       <tr><td><b>Lead → MQL</b></td><td><b>75%</b></td><td><b>50%</b></td></tr>
       <tr><td>MQL → Appointment</td><td>40%</td><td>39%</td></tr>
       <tr><td>Appointment → Show</td><td>50%</td><td>50%</td></tr></table>
-      <p><b>The break is lead quality (Lead → MQL).</b> Creatives are fine — regenerating them would waste a week.</p>
-      <p><b>Check first:</b> (1) audience or placement changes, e.g. an automated campaign expanding targeting; (2) form changes — a removed qualifying question; (3) scoring changes in the CRM.</p>`
+      <p><b>The break is lead quality (Lead → MQL).</b> Split by placement: Feed &amp; Stories still converts at 73% (190 of 260), but the new <b>Audience Network</b> placement converts only 10% (15 of 150). Its CTR looks fine, which hid the problem.</p>
+      <p><b>Action:</b> exclude Audience Network (or cap its budget) and keep the creatives. Regenerating creatives would have wasted a week.</p>`
   },
   {
     id: "ex-ltv-payback", track: "ai-growth", level: "Advanced", minutes: 20, free: false,
-    title: "Unit economics: can we afford to scale?",
-    scenario: "An e-commerce brand in Singapore wants to double spend on an AI-optimised campaign.",
-    data: { columns: ["Metric", "Value"],
-            rows: [["Average order value", "$50"], ["Gross margin", "60%"], ["Orders per customer per month", "1.2"], ["Average customer lifetime", "10 months"], ["Blended CAC", "$180"]] },
-    tasks: ["Calculate monthly gross profit per customer and gross-margin LTV.", "Calculate LTV:CAC and CAC payback in months.", "Should they double spend? What would you improve first?"],
-    hints: ["Use gross margin, not revenue, for LTV", "Payback = CAC ÷ monthly gross profit per customer"],
+    title: "Can we afford to scale? LTV:CAC and payback",
+    scenario: "An e-commerce brand in Singapore wants to double spend on an AI-optimised campaign. Download the unit economics and give a recommendation.",
+    file: { name: "unit_economics.csv", text: "metric,value\naverage_order_value_usd,50\ngross_margin_pct,60\norders_per_customer_per_month,1.2\naverage_customer_lifetime_months,10\nblended_cac_usd,180\n" },
+    tasks: [
+      "Calculate monthly gross profit per customer and gross-margin LTV.",
+      "Calculate LTV:CAC and CAC payback in months.",
+      "Should they double spend? What would you improve first?"
+    ],
+    hints: ["Use gross margin, not revenue, for LTV.", "Payback = CAC ÷ monthly gross profit per customer."],
     solution: `
       <p>Monthly gross profit = $50 × 60% × 1.2 = <b>$36</b>. LTV = $36 × 10 = <b>$360</b>.</p>
-      <p>LTV:CAC = 360 / 180 = <b>2.0</b>. Payback = 180 / 36 = <b>5 months</b>.</p>
-      <p><b>Not yet.</b> A common rule of thumb is about 3:1, and doubling spend usually pushes CAC up. Improve retention or order frequency first (lifetime 10 → 15 months gives LTV $540, ratio 3.0), then scale.</p>`
+      <p>LTV:CAC = 360 ÷ 180 = <b>2.0</b>. Payback = 180 ÷ 36 = <b>5 months</b>.</p>
+      <p><b>Not yet.</b> A common rule of thumb is about 3:1, and doubling spend usually pushes CAC up. Improve retention or order frequency first (lifetime 10 → 15 months gives LTV $540 and a 3.0 ratio), then scale.</p>`
   },
 
-  // ---------------- AI Essentials ----------------
-  {
-    id: "ex-prompt-structure", track: "ai-general", level: "Beginner", minutes: 15, free: true,
-    title: "Turn a messy request into a great prompt",
-    scenario: "Your manager messages you: \"hey can u look at this sales data and tell me whats going on and maybe make a slide\". You want AI to help.",
-    tasks: ["List 3 questions you should ask your manager before prompting.", "Rewrite the request as a prompt using Role + Data + Rules + Format.", "Add one line that makes the AI ask you questions if something is unclear."],
-    hints: ["Who is the slide for, and what decision does it support?", "Which period and which comparison?"],
-    solution: `
-      <p><b>Questions first:</b> (1) Who will see the slide and what decision should it support? (2) Which period, compared with what (last month, last year, target)? (3) Which metrics matter most — revenue, units, margin?</p>
-<pre>Role: You are a sales analyst preparing one slide for the Head of Sales.
-Data: monthly sales by region for Jan–Nov 2026 (CSV below).
-{{PASTE DATA}}
-Task: Explain what changed in November vs October and vs target.
-Rules:
-- Use only numbers in the data; write "not in data" if something is missing.
-- Highlight at most 3 insights, each with the number that supports it.
-Format: slide title (max 10 words) + 3 bullets (max 20 words each)
-+ one suggested chart type.
-If anything about the task is unclear, ask me up to 3 questions before answering.</pre>`
-  },
-  {
-    id: "ex-spot-hallucination", track: "ai-general", level: "Beginner", minutes: 10, free: true,
-    title: "Spot the hallucination",
-    scenario: "You asked an AI to summarise this week's lead results. Last week's total was 1,150 leads. Here is the data and the AI's summary.",
-    data: { columns: ["Channel", "Spend ($)", "Leads", "CPL ($)"],
-            rows: [["Meta", "5,000", "500", "10"], ["Google", "4,000", "200", "20"], ["TikTok", "3,000", "600", "5"]] },
-    tasks: [
-      "AI summary: \"Total leads grew 13% to 1,300. TikTok delivered the lowest CPL at $4, while Google's CPL improved 15% vs last week. Moving 30% of Google's budget to TikTok will reduce overall CPL to $7.\"",
-      "Find every claim that is wrong or not supported by the data.",
-      "Rewrite the summary correctly in two sentences."
-    ],
-    hints: ["Check every number against the table", "Is there any last-week data per channel?"],
-    solution: `
-      <p><b>Correct:</b> 500 + 200 + 600 = 1,300 leads; vs 1,150 that's +13%.</p>
-      <p><b>Wrong or unsupported:</b> (1) TikTok's CPL is <b>$5</b>, not $4. (2) "Google's CPL improved 15%" — there is no last-week data per channel, so this was invented. (3) "Will reduce overall CPL to $7" — a made-up forecast that assumes costs scale perfectly and ignores lead quality.</p>
-      <p><b>Rewrite:</b> "Leads grew 13% week over week to 1,300. TikTok had the lowest CPL ($5) and Google the highest ($20); check lead-to-customer rates before shifting budget."</p>`
-  },
-  {
-    id: "ex-ai-weekly-report", track: "ai-general", level: "Intermediate", minutes: 20, free: false,
-    title: "Automate a weekly report — without made-up numbers",
-    scenario: "Every Monday you spend 2 hours turning a KPI table into an email for leadership. You want AI to draft it, but last time it invented a number.",
-    tasks: ["Write a reusable prompt template with placeholders.", "Add at least 3 guardrail rules against invented or misread numbers.", "Write a 4-point checklist to review the draft before sending."],
-    hints: ["Ask it to cite the source row next to every number", "Tell it what to do when data is missing"],
-    solution: `
-<pre>Role: You are a marketing analyst writing for a CEO who reads on mobile.
-Data (week-over-week, CSV):
-{{PASTE KPI TABLE}}
-
-Rules:
-1. Use ONLY numbers that appear in the data. Never estimate.
-2. After each number, show its source in brackets, e.g. [CPL, row Meta].
-3. If something needed is missing, write "not in data".
-4. Changes under ±5% are "flat" — don't call them trends.
-
-Format: 1-line headline + 3 bullets (biggest win, biggest risk,
-one action). Max 120 words.</pre>
-      <p><b>Review checklist:</b> (1) every number matches the table; (2) up/down directions are right; (3) the action follows from the data; (4) nothing confidential is included.</p>`
-  },
-
-  // ---------------- AI for Data Analytics ----------------
+  /* ================= AI FOR DATA ANALYTICS ================= */
   {
     id: "ex-sql-ai-review", track: "ai-data", level: "Intermediate", minutes: 15, free: true,
     title: "Review AI-written SQL: find the bug",
-    scenario: "You asked AI for CPL by channel. Tables: ad_spend (date, channel, spend — one row per day) and leads (lead_id, created_at, channel). The AI returned this query and the CPL looks far too high.",
+    scenario: "You asked an AI for cost per lead by channel. Its query returns a CPL in the thousands of dollars. Download the brief with the tables, trusted totals and the AI's query.",
+    file: { name: "sql_review_exercise.sql", text: "-- DATA WITH TRACY \u00b7 Practice exercise: Review AI-written SQL\n-- ------------------------------------------------------------\n-- TABLE 1: ad_spend  (one row per channel per day)\n-- date        | channel | spend\n-- 2026-11-01  | Meta    | 160.00\n-- 2026-11-01  | Google  | 130.00\n-- 2026-11-01  | TikTok  | 100.00\n-- 2026-11-02  | Meta    | 170.00\n-- ... 30 days in total\n--\n-- TABLE 2: leads  (one row per lead)\n-- lead_id | created_at | channel\n-- 50001   | 2026-11-01 | Meta\n-- 50002   | 2026-11-01 | TikTok\n-- 50003   | 2026-11-01 | Meta\n-- ... about 1,300 leads in total\n--\n-- Facts you can trust (from the ad platforms and CRM):\n--   Total spend in November: Meta $5,000 \u00b7 Google $4,000 \u00b7 TikTok $3,000\n--   Total leads in November: Meta 500 \u00b7 Google 200 \u00b7 TikTok 600\n--\n-- THE QUERY THE AI WROTE (it returns a CPL in the thousands of dollars):\nSELECT s.channel,\n       SUM(s.spend) / COUNT(l.lead_id) AS cpl\nFROM ad_spend s\nLEFT JOIN leads l ON s.channel = l.channel\nGROUP BY s.channel;\n" },
     tasks: [
-      "Query: SELECT s.channel, SUM(s.spend) / COUNT(l.lead_id) AS cpl FROM ad_spend s LEFT JOIN leads l ON s.channel = l.channel GROUP BY s.channel;",
-      "Explain why the result is wrong.",
-      "Write a corrected query that also handles channels with zero leads."
+      "Explain why the query's result is wrong.",
+      "Write a corrected query that also handles channels with zero leads.",
+      "Check your query's logic against the trusted totals in the file."
     ],
-    hints: ["What happens to each spend row when a channel has 500 leads?", "Aggregate first, then join"],
+    hints: ["What happens to each daily spend row when a channel has 500 leads?", "Aggregate each table first, then join."],
     solution: `
-      <p><b>The bug: join fan-out.</b> Every daily spend row is repeated once for every lead in that channel, so SUM(spend) is multiplied many times over.</p>
+      <p><b>The bug: join fan-out.</b> Every daily spend row is repeated once for every lead in that channel, so SUM(spend) is multiplied hundreds of times.</p>
 <pre>WITH spend AS (
   SELECT channel, SUM(spend) AS total_spend FROM ad_spend GROUP BY channel
 ),
@@ -890,16 +1238,21 @@ SELECT s.channel,
        s.total_spend / NULLIF(l.total_leads, 0) AS cpl
 FROM spend s
 LEFT JOIN lead_counts l USING (channel);</pre>
-      <p><b>Habit:</b> aggregate each table to the same grain before joining, and sanity-check total spend against the ad platform.</p>`
+      <p><b>Expected result:</b> Meta $10, Google $20, TikTok $5, which matches the trusted totals. Habit: aggregate each table to the same level before joining, and always reconcile with a number you trust.</p>`
   },
   {
-    id: "ex-sql-cohort", track: "ai-data", level: "Intermediate", minutes: 30, free: true,
-    title: "SQL: build a monthly cohort retention table",
-    scenario: "You have an orders table and need to show how many customers from each first-purchase month come back in later months. Try writing it yourself, then with AI — and compare.",
-    data: { columns: ["Column", "Type", "Example"], rows: [["customer_id", "INT", "1042"], ["order_date", "DATE", "2026-03-14"], ["amount", "NUMERIC", "58.90"]] },
-    tasks: ["Find each customer's cohort month (month of first order).", "For each order, compute months since the cohort month.", "Count active customers per cohort per month and divide by cohort size."],
-    hints: ["MIN(order_date) grouped by customer_id", "DATE_TRUNC('month', …) and AGE() help with month numbers"],
+    id: "ex-cohort-retention", track: "ai-data", level: "Intermediate", minutes: 30, free: false,
+    title: "Build a monthly cohort retention table",
+    scenario: "Download 294 orders from 150 customers (Jan–May 2026). Leadership asks: are newer customers coming back more or less than older ones? Use SQL, Python or a spreadsheet, with AI helping you write it.",
+    file: { name: "orders.csv", text: "customer_id,order_date,amount_usd\n1005,2026-01-03,61.46\n1010,2026-01-03,27.09\n1015,2026-01-03,82.68\n1018,2026-01-03,30.81\n1039,2026-01-03,73.81\n1022,2026-01-05,71.17\n1031,2026-01-06,45.39\n1002,2026-01-07,20.89\n1004,2026-01-07,46.67\n1028,2026-01-10,24.61\n1029,2026-01-10,93.34\n1001,2026-01-11,90.99\n1007,2026-01-12,41.08\n1020,2026-01-12,70.57\n1027,2026-01-12,65.26\n1033,2026-01-12,74.29\n1035,2026-01-12,24.2\n1003,2026-01-13,21.82\n1026,2026-01-13,48.72\n1038,2026-01-13,53.66\n1011,2026-01-14,21.02\n1024,2026-01-15,87.26\n1006,2026-01-16,70.39\n1016,2026-01-16,71.67\n1021,2026-01-18,46.43\n1040,2026-01-18,28.09\n1014,2026-01-20,56.24\n1017,2026-01-20,27.02\n1023,2026-01-20,68.43\n1008,2026-01-23,78.05\n1030,2026-01-23,83.1\n1009,2026-01-24,52.56\n1012,2026-01-25,60.97\n1032,2026-01-26,35.46\n1034,2026-01-26,39.52\n1037,2026-01-26,72.78\n1013,2026-01-27,42.16\n1036,2026-01-27,68.87\n1019,2026-01-28,60.37\n1025,2026-01-28,70.4\n1071,2026-02-01,23.45\n1001,2026-02-02,23.58\n1049,2026-02-02,37.13\n1064,2026-02-02,58.57\n1002,2026-02-03,36.53\n1060,2026-02-03,38.45\n1063,2026-02-03,64.83\n1056,2026-02-04,87.07\n1039,2026-02-05,20.12\n1037,2026-02-06,51.41\n1066,2026-02-06,38.83\n1075,2026-02-06,38.72\n1027,2026-02-07,65.28\n1055,2026-02-07,82.68\n1065,2026-02-07,40.33\n1020,2026-02-08,29.62\n1057,2026-02-08,75.49\n1018,2026-02-09,86.02\n1054,2026-02-09,89.05\n1067,2026-02-09,20.85\n1072,2026-02-09,51.17\n1008,2026-02-10,58.44\n1059,2026-02-10,57.44\n1006,2026-02-11,53.85\n1028,2026-02-11,75.01\n1070,2026-02-12,93.6\n1069,2026-02-13,92.71\n1058,2026-02-14,33.07\n1062,2026-02-14,86.94\n1068,2026-02-14,68.55\n1050,2026-02-15,43.07\n1052,2026-02-15,57.13\n1035,2026-02-16,33.15\n1053,2026-02-17,90.5\n1003,2026-02-18,84.1\n1031,2026-02-18,77.99\n1045,2026-02-18,29.69\n1043,2026-02-19,80.76\n1051,2026-02-20,57.44\n1026,2026-02-21,48.83\n1047,2026-02-22,57.91\n1073,2026-02-22,92.76\n1034,2026-02-23,64.6\n1074,2026-02-23,40.57\n1016,2026-02-24,72.01\n1040,2026-02-24,68.02\n1042,2026-02-24,45.24\n1010,2026-02-25,44.34\n1017,2026-02-25,40.13\n1048,2026-02-26,77.79\n1041,2026-02-27,85.29\n1044,2026-02-27,88.66\n1061,2026-02-27,90.84\n1046,2026-02-28,51.89\n1046,2026-03-01,77.76\n1062,2026-03-01,66.85\n1079,2026-03-01,41.07\n1002,2026-03-02,81.67\n1037,2026-03-03,79.66\n1080,2026-03-03,63.09\n1093,2026-03-03,68.77\n1055,2026-03-04,48.21\n1064,2026-03-04,92.63\n1003,2026-03-05,59.63\n1040,2026-03-05,51.4\n1106,2026-03-05,64.46\n1026,2026-03-07,51.93\n1041,2026-03-07,40.56\n1069,2026-03-07,93.65\n1095,2026-03-07,35.77\n1100,2026-03-07,70.03\n1105,2026-03-07,23.75\n1111,2026-03-07,72.9\n1020,2026-03-08,68.71\n1031,2026-03-08,65.22\n1078,2026-03-08,56.86\n1108,2026-03-08,56.34\n1114,2026-03-08,92.77\n1027,2026-03-09,91.57\n1063,2026-03-09,84.43\n1104,2026-03-09,47.79\n1107,2026-03-09,86.29\n1099,2026-03-10,65.83\n1112,2026-03-10,37.5\n1098,2026-03-11,37.55\n1119,2026-03-11,39.69\n1001,2026-03-12,62.87\n1075,2026-03-12,92.06\n1110,2026-03-12,46.96\n1017,2026-03-13,48.1\n1109,2026-03-13,19.91\n1116,2026-03-14,52.72\n1039,2026-03-15,80.1\n1090,2026-03-15,61.01\n1096,2026-03-15,56.03\n1057,2026-03-16,30.54\n1077,2026-03-16,39.48\n1102,2026-03-16,19.35\n1120,2026-03-16,60.91\n1067,2026-03-17,60.43\n1086,2026-03-17,75.97\n1061,2026-03-18,88.78\n1076,2026-03-18,42.91\n1101,2026-03-18,33.34\n1118,2026-03-18,27.8\n1088,2026-03-19,79.44\n1035,2026-03-20,93.86\n1083,2026-03-21,29.15\n1091,2026-03-21,58.92\n1097,2026-03-21,33.27\n1117,2026-03-21,84.95\n1016,2026-03-22,81.29\n1072,2026-03-22,82.78\n1028,2026-03-23,30.43\n1056,2026-03-23,67.55\n1084,2026-03-23,86.68\n1089,2026-03-23,67.5\n1058,2026-03-24,46.18\n1085,2026-03-24,71.98\n1092,2026-03-24,89.8\n1049,2026-03-25,25.53\n1060,2026-03-25,31.98\n1081,2026-03-25,29.95\n1113,2026-03-25,39.19\n1034,2026-03-26,90.15\n1059,2026-03-26,35.6\n1082,2026-03-26,85.69\n1115,2026-03-26,76.65\n1087,2026-03-27,79.96\n1103,2026-03-27,57.01\n1094,2026-03-28,38.45\n1035,2026-04-01,54.92\n1049,2026-04-01,76.52\n1125,2026-04-01,75.72\n1132,2026-04-01,23.63\n1138,2026-04-01,78.24\n1143,2026-04-01,59.39\n1089,2026-04-02,28.25\n1113,2026-04-04,21.97\n1141,2026-04-04,25.66\n1046,2026-04-05,54.46\n1064,2026-04-06,33.54\n1120,2026-04-06,67.53\n1126,2026-04-07,47.02\n1002,2026-04-08,66.56\n1057,2026-04-08,30.43\n1123,2026-04-08,24.99\n1145,2026-04-08,54.6\n1056,2026-04-09,85.98\n1078,2026-04-09,80.91\n1091,2026-04-09,18.26\n1142,2026-04-09,35.22\n1144,2026-04-09,91.84\n1076,2026-04-10,34.78\n1139,2026-04-10,92.11\n1063,2026-04-11,94.56\n1082,2026-04-11,73.49\n1110,2026-04-11,18.13\n1114,2026-04-11,32.62\n1122,2026-04-11,94.73\n1124,2026-04-12,37.89\n1148,2026-04-12,35.46\n1149,2026-04-12,70.56\n1016,2026-04-13,86.3\n1112,2026-04-13,94.91\n1129,2026-04-13,48.78\n1146,2026-04-14,72.26\n1058,2026-04-15,51.92\n1134,2026-04-15,37.13\n1137,2026-04-15,24.55\n1027,2026-04-16,27.46\n1067,2026-04-16,36.92\n1096,2026-04-16,88.11\n1099,2026-04-16,22.67\n1109,2026-04-16,70.48\n1121,2026-04-16,60.38\n1028,2026-04-17,45.85\n1100,2026-04-17,39.99\n1140,2026-04-17,66.99\n1003,2026-04-18,80.84\n1115,2026-04-18,60.29\n1041,2026-04-19,43.1\n1127,2026-04-19,92.51\n1026,2026-04-20,22.05\n1055,2026-04-22,36.53\n1135,2026-04-22,26.38\n1147,2026-04-22,67.83\n1061,2026-04-23,43.18\n1136,2026-04-23,67.85\n1093,2026-04-24,54.49\n1105,2026-04-24,58.35\n1119,2026-04-24,93.17\n1031,2026-04-25,83.65\n1128,2026-04-26,84.44\n1131,2026-04-26,54.44\n1020,2026-04-27,63.36\n1039,2026-04-27,63.88\n1060,2026-04-27,50.51\n1069,2026-04-27,85.91\n1133,2026-04-27,58.65\n1130,2026-04-28,92.54\n1150,2026-04-28,56.88\n1020,2026-05-01,29.22\n1028,2026-05-01,76.38\n1146,2026-05-01,32.95\n1002,2026-05-02,62.44\n1096,2026-05-02,65.51\n1115,2026-05-02,89.88\n1126,2026-05-02,56.36\n1138,2026-05-02,67.7\n1123,2026-05-03,42.59\n1089,2026-05-04,47.0\n1026,2026-05-05,59.32\n1069,2026-05-05,49.16\n1122,2026-05-05,60.18\n1134,2026-05-05,29.71\n1150,2026-05-07,42.0\n1145,2026-05-08,20.25\n1147,2026-05-08,69.39\n1063,2026-05-09,65.87\n1128,2026-05-09,87.05\n1064,2026-05-10,58.89\n1082,2026-05-10,73.76\n1129,2026-05-10,83.35\n1058,2026-05-11,57.84\n1076,2026-05-11,47.39\n1148,2026-05-11,73.31\n1039,2026-05-12,30.01\n1112,2026-05-12,89.26\n1114,2026-05-14,86.09\n1125,2026-05-14,75.43\n1130,2026-05-14,72.63\n1016,2026-05-15,45.37\n1027,2026-05-15,54.99\n1057,2026-05-17,49.09\n1120,2026-05-17,87.76\n1127,2026-05-17,58.75\n1046,2026-05-18,22.76\n1003,2026-05-19,61.98\n1078,2026-05-19,21.21\n1141,2026-05-19,32.76\n1113,2026-05-21,90.04\n1119,2026-05-21,36.38\n1055,2026-05-22,41.31\n1067,2026-05-22,81.06\n1099,2026-05-22,25.66\n1109,2026-05-24,28.83\n1100,2026-05-25,27.12\n1035,2026-05-26,67.52\n1061,2026-05-26,70.99\n1149,2026-05-26,40.49\n1031,2026-05-27,48.85\n1041,2026-05-27,28.09\n1110,2026-05-27,48.67" },
+    tasks: [
+      "Find each customer's cohort month (month of first order).",
+      "For each cohort, count active customers in month 0, 1, 2… and divide by cohort size.",
+      "Write one sentence answering leadership's question."
+    ],
+    hints: ["Cohort = MIN(order_date) per customer, truncated to month.", "Month number = months between the order month and the cohort month."],
     solution: `
+      <table><tr><th>Cohort</th><th>Customers</th><th>M0</th><th>M1</th><th>M2</th><th>M3</th><th>M4</th></tr><tr><td>Jan 2026</td><td>40</td><td>100%</td><td>48%</td><td>38%</td><td>25%</td><td>25%</td></tr><tr><td>Feb 2026</td><td>35</td><td>100%</td><td>49%</td><td>37%</td><td>29%</td><td>–</td></tr><tr><td>Mar 2026</td><td>45</td><td>100%</td><td>40%</td><td>33%</td><td>–</td><td>–</td></tr><tr><td>Apr 2026</td><td>30</td><td>100%</td><td>57%</td><td>–</td><td>–</td><td>–</td></tr></table>
 <pre>WITH first_orders AS (
   SELECT customer_id, DATE_TRUNC('month', MIN(order_date)) AS cohort_month
   FROM orders GROUP BY customer_id
@@ -909,123 +1262,88 @@ activity AS (
          (EXTRACT(YEAR FROM AGE(DATE_TRUNC('month', o.order_date), f.cohort_month)) * 12
         + EXTRACT(MONTH FROM AGE(DATE_TRUNC('month', o.order_date), f.cohort_month)))::int AS month_number
   FROM orders o JOIN first_orders f USING (customer_id)
-),
-cohort_size AS (SELECT cohort_month, COUNT(*) AS customers FROM first_orders GROUP BY cohort_month)
-SELECT a.cohort_month, a.month_number,
-       COUNT(DISTINCT a.customer_id) AS active,
-       ROUND(100.0 * COUNT(DISTINCT a.customer_id) / c.customers, 1) AS retention_pct
-FROM activity a JOIN cohort_size c USING (cohort_month)
-GROUP BY a.cohort_month, a.month_number, c.customers
-ORDER BY a.cohort_month, a.month_number;</pre>
-      <p>PostgreSQL syntax. In BigQuery use <code>DATE_DIFF(DATE_TRUNC(order_date, MONTH), cohort_month, MONTH)</code>.</p>`
+)
+SELECT cohort_month, month_number,
+       COUNT(DISTINCT customer_id) AS active
+FROM activity GROUP BY 1, 2 ORDER BY 1, 2;</pre>
+      <p><b>Answer:</b> Month-1 retention ranges from 40% (March) to 57% (April), with no clear trend yet. April looks promising, but with only 30 customers it's too early to call. Check again after another month of data.</p>`
   },
   {
     id: "ex-ab-significance", track: "ai-data", level: "Intermediate", minutes: 25, free: false,
     title: "Is the landing page test a real win?",
-    scenario: "An AI tool reports that Variant B 'wins with 30% lift'. The team wants to roll it out today.",
-    data: { columns: ["Variant", "Visitors", "Conversions"], rows: [["A — incentive", "2,000", "100"], ["B — benefit", "2,000", "130"]] },
-    tasks: ["Calculate each conversion rate and the relative lift.", "Run a two-proportion z-test. Is it significant at 95%?", "Write the go / no-go recommendation in one sentence."],
-    hints: ["Pooled p = total conversions ÷ total visitors", "SE = √(p(1−p)(1/n₁ + 1/n₂))"],
+    scenario: "An AI tool reports that Variant B 'wins with 30% lift'. Download the daily test results and decide whether to roll it out today.",
+    file: { name: "ab_test_daily.csv", text: "date,variant,visitors,conversions\n2026-11-02,A,271,15\n2026-11-02,B,289,15\n2026-11-03,A,309,12\n2026-11-03,B,235,20\n2026-11-04,A,287,12\n2026-11-04,B,289,19\n2026-11-05,A,316,16\n2026-11-05,B,314,17\n2026-11-06,A,319,13\n2026-11-06,B,276,15\n2026-11-07,A,250,15\n2026-11-07,B,300,21\n2026-11-08,A,248,17\n2026-11-08,B,297,23" },
+    tasks: [
+      "Total visitors and conversions per variant, and calculate each conversion rate and the relative lift.",
+      "Run a two-proportion z-test. Is it significant at 95%?",
+      "Write a go / no-go recommendation in one sentence."
+    ],
+    hints: ["Pooled p = total conversions ÷ total visitors.", "SE = √(p(1−p)(1/n₁ + 1/n₂))"],
     solution: `
-      <p>A = 5.0%, B = 6.5%, relative lift = <b>+30%</b>.</p>
-      <p>Pooled p = 0.0575. SE ≈ 0.00736. z ≈ <b>2.04</b>, two-sided p ≈ <b>0.042</b> → significant at 95%.</p>
+      <p>A: 100 ÷ 2,000 = 5.0%. B: 130 ÷ 2,000 = 6.5%. Relative lift = <b>+30%</b>.</p>
+      <p>Pooled p = 0.0575. SE ≈ 0.00736. z ≈ <b>2.04</b>, two-sided p ≈ <b>0.042</b>, so it is significant at 95%.</p>
 <pre>from statsmodels.stats.proportion import proportions_ztest
 z, p = proportions_ztest([130, 100], [2000, 2000])
 print(round(z, 2), round(p, 3))   # 2.04 0.042</pre>
-      <p><b>Recommendation:</b> Roll out B — significant, but close to the line, so monitor conversion rate for 2 weeks after launch.</p>`
-  },
-  {
-    id: "ex-dax-unit-economics", track: "ai-data", level: "Intermediate", minutes: 25, free: false,
-    title: "Power BI: DAX measures that AI (and people) can trust",
-    scenario: "Your model has AdSpend[Amount], Leads[LeadID], Customers[CustomerID] and Customers[Revenue], linked to Date and Channel. You want Copilot users to get consistent answers.",
-    tasks: ["Write base measures: Total Spend, Total Leads, Total Customers, Total Revenue.", "Write CPL, CAC and ROAS without divide-by-zero errors.", "Write CAC change vs previous month, and a one-line description for each measure."],
-    hints: ["Use DIVIDE() instead of /", "DATEADD('Date'[Date], -1, MONTH) inside CALCULATE"],
-    solution: `
-<pre>Total Spend     = SUM ( AdSpend[Amount] )
-Total Leads     = DISTINCTCOUNT ( Leads[LeadID] )
-Total Customers = DISTINCTCOUNT ( Customers[CustomerID] )
-Total Revenue   = SUM ( Customers[Revenue] )
-
-CPL  = DIVIDE ( [Total Spend], [Total Leads] )
-CAC  = DIVIDE ( [Total Spend], [Total Customers] )
-ROAS = DIVIDE ( [Total Revenue], [Total Spend] )
-
-CAC Prev Month = CALCULATE ( [CAC], DATEADD ( 'Date'[Date], -1, MONTH ) )
-CAC MoM %      = DIVIDE ( [CAC] - [CAC Prev Month], [CAC Prev Month] )</pre>
-      <p><b>Descriptions</b> (add in the model's Properties pane), e.g. CAC: "Ad spend divided by new customers in the selected period." Clear descriptions help both colleagues and Copilot pick the right measure.</p>`
+      <p><b>Recommendation:</b> Roll out B. It is significant, but close to the line, so keep tracking conversion rate for 2 weeks after launch.</p>`
   }
 ];
 
 /* ---------------------------------------------------------------------
-   INTERVIEW Q&A — practice for job interviews
+   INTERVIEW QUESTIONS — short scenarios with short answers
    free: true = answer visible to everyone; false = after registering
    --------------------------------------------------------------------- */
 const INTERVIEW_QA = [
-  // ---------------- AI for Growth Marketing ----------------
-  { track: "ai-growth", free: true, level: "Common",
-    q: "How would you use AI to improve a paid social campaign's performance?",
-    testing: "Whether you use AI strategically or just to write copy.",
-    a: "I'd use it mainly to widen creative testing. I give the AI real customer inputs — reviews, sales-call notes — and ask for distinct angles, not finished ads. I pick the most different angles, test one variable per ad set, and judge winners on cost per customer from the CRM, not just CPL. AI speeds up the input side; the measurement discipline stays with me." },
-  { track: "ai-growth", free: true, level: "Common",
-    q: "CPL dropped 40% after we launched AI-generated creatives, but revenue didn't change. What do you check?",
-    testing: "Full-funnel thinking — can you look past the vanity metric?",
-    a: "First lead quality: lead-to-MQL and lead-to-customer rates by creative. Cheaper leads often mean broader, less qualified audiences. Then I check whether the platform shifted delivery to cheaper placements, and whether sales follow-up speed changed. If quality fell, I'd add a qualifying question to the form and send CRM outcomes back to the platform so it optimises for customers." },
-  { track: "ai-growth", free: false, level: "Advanced",
-    q: "How do you measure whether an automated campaign like Performance Max or Advantage+ is really adding value?",
-    testing: "Incrementality and healthy scepticism of platform reporting.",
-    a: "I don't rely on platform-reported conversions alone. I compare against CRM-confirmed customers, separate brand vs non-brand demand, and run a holdout or geo test where part of the market doesn't get the campaign. The difference in customers between test and holdout is the real lift. I then compare that incremental CAC against our target." },
-  { track: "ai-growth", free: false, level: "Common",
-    q: "Explain LTV:CAC to a stakeholder who isn't from finance.",
-    testing: "Communication — can you make unit economics simple?",
-    a: "\"For every dollar we spend to win a customer, how many dollars of profit do they bring back over time?\" If we spend $100 to get a customer who brings $300 of profit, that's 3:1 — healthy. At 1:1 we're only breaking even before overheads, so we should fix conversion or retention before spending more." },
-  { track: "ai-growth", free: false, level: "Leadership",
-    q: "How would you introduce AI tools into a small marketing team without hurting quality?",
-    testing: "Change management and governance.",
-    a: "Start with one painful, repeated task — like creative ideation or weekly reporting — and run a 2-week pilot with clear before/after metrics (time saved, CPL, error rate). Write simple rules: what data may go into which tools, and that every number gets checked. Share the wins and failures openly, then expand to the next task." },
-
-  // ---------------- AI Essentials ----------------
+  /* ================= AI ESSENTIALS ================= */
   { track: "ai-general", free: true, level: "Common",
-    q: "What is an AI hallucination and how do you reduce it?",
-    testing: "Basic understanding of how LLMs work and their limits.",
-    a: "A hallucination is when the model produces something that sounds right but isn't true — because it predicts likely text, not verified facts. I reduce it by giving the model the source data in the prompt, telling it to use only that data and to say 'not in data' when something is missing, asking it to cite where each claim came from, and checking key numbers myself." },
+    q: "Your manager forwards an AI-written summary to leadership. You notice one number in it doesn't match the source. What do you do?",
+    a: "Flag it to my manager straight away, with the correct number and where it comes from. Then suggest a simple rule for next time: every AI summary gets its key numbers checked against the source before it's shared." },
   { track: "ai-general", free: true, level: "Common",
-    q: "When would you NOT use AI for a task?",
-    testing: "Judgement — knowing the limits is as valuable as knowing the tools.",
-    a: "When the cost of a mistake is high and I can't easily verify the output — legal or financial commitments, for example. When the task involves sensitive personal data and there's no approved tool. And when the task is quicker to do myself than to explain and check. AI should save time after checking, not before." },
-  { track: "ai-general", free: false, level: "Technical",
-    q: "What's the difference between RAG and fine-tuning?",
-    testing: "Whether you understand how companies customise AI.",
-    a: "RAG (retrieval-augmented generation) looks up relevant documents at question time and gives them to the model as context — good for knowledge that changes often, like policies or product info, and it can cite sources. Fine-tuning changes the model itself with training examples — better for teaching a consistent style or format. Most business use cases start with RAG because it's cheaper and easier to keep up to date." },
+    q: "A colleague wants to paste a customer list into a free AI chatbot to clean it. How do you respond?",
+    a: "Stop them politely: customer personal data shouldn't go into unapproved tools. Offer an alternative: use the company-approved tool, or share only the column names and a few made-up rows so the AI can write the cleaning steps." },
   { track: "ai-general", free: false, level: "Common",
-    q: "What is a context window and why does it matter at work?",
-    testing: "Practical understanding of model limits.",
-    a: "It's the amount of text the model can consider at once — your prompt, the documents you paste, and its answer. If you exceed it, the model may ignore earlier parts. In practice I give it only the relevant data, summarise long documents in steps, and put the most important instructions clearly at the start." },
+    q: "You have 30 minutes to brief your boss on a 60-page industry report. How would you use AI?",
+    a: "Upload it to a tool that cites sources, ask for the 5 most important points with page references, then read those pages myself. I'd turn it into a one-page brief with the 3 implications for our business." },
   { track: "ai-general", free: false, level: "Leadership",
-    q: "How would you make sure a team uses AI safely?",
-    testing: "Risk awareness and governance.",
-    a: "Three things: an approved-tools list with clear rules on what data can go in; a 'human checks before it ships' rule for anything customer-facing or numerical; and basic security hygiene — only installing plugins and extensions from trusted sources. I'd also keep a simple log of where AI is used so we can review it." },
+    q: "Your team is excited about AI but nobody uses it consistently. You're asked to fix this in one month. What's your plan?",
+    a: "Pick two painful weekly tasks, run a 2-week pilot with clear before/after time and quality measures, and share a simple prompt playbook. Then present the results and expand to the next two tasks." },
+  { track: "ai-general", free: false, level: "Common",
+    q: "An AI tool gives you a confident answer you can't verify. The deadline is in an hour. What do you do?",
+    a: "Use only what I can verify. For the rest, say clearly that it's unconfirmed, or leave it out. A late or partial answer is better than a confident wrong one." },
 
-  // ---------------- AI for Data Analytics ----------------
+  /* ================= AI FOR GROWTH MARKETING ================= */
+  { track: "ai-growth", free: true, level: "Common",
+    q: "CPL dropped 40% after you launched AI-generated creatives, but sales didn't change. What do you check?",
+    a: "Lead quality first: lead-to-MQL and lead-to-customer rate by creative and placement. Cheaper leads usually mean broader, weaker audiences. If quality fell, add a qualifying question and send CRM outcomes back to the platform." },
+  { track: "ai-growth", free: true, level: "Common",
+    q: "Your boss asks for 50 new ad variations by Friday using AI. How do you make sure they're worth testing?",
+    a: "Start from 5–6 genuinely different angles based on customer research, then create variants within each. Check every ad for brand fit and accuracy, and test one variable at a time so we learn why winners win." },
+  { track: "ai-growth", free: false, level: "Advanced",
+    q: "Performance Max reports 300 conversions this month, but your CRM shows only 120 new customers. How do you explain the gap?",
+    a: "Platforms count differently: they include view-through, brand searches and duplicates. I'd compare by campaign, separate brand from non-brand, and run a holdout test to measure the real lift. Budget decisions should follow CRM customers." },
+  { track: "ai-growth", free: false, level: "Common",
+    q: "You're launching in Indonesia next month with a small team. How would AI help, and where would you not rely on it?",
+    a: "AI can adapt copy, research local competitors and plan around local moments like Ramadan. I wouldn't rely on it for final language or cultural fit: a native speaker reviews everything customers see." },
+  { track: "ai-growth", free: false, level: "Leadership",
+    q: "AI now saves your team about 10 hours a week. Your CMO asks how you'll use that time. What do you say?",
+    a: "Reinvest it in growth, not more reporting: run more experiments each week, own retention and CRM, and test one new market or channel. I'd track the extra experiments and their results so the impact is visible." },
+
+  /* ================= AI FOR DATA ANALYTICS ================= */
   { track: "ai-data", free: true, level: "Technical",
-    q: "How do you verify a SQL query that an AI wrote for you?",
-    testing: "Whether you can be trusted with AI-generated code.",
-    a: "I read it line by line, especially the joins and filters. I check row counts after each step to catch fan-out from joins, reconcile the final totals with a number I trust (a dashboard or the source system), and test edge cases like nulls and zero values. If I can't explain every line, it doesn't go into a report." },
+    q: "AI wrote a SQL query for you and the total revenue looks 3x too high. What's the likely cause and how do you check?",
+    a: "Most likely a join fan-out: joining before aggregating repeats rows. I'd check row counts after each join, aggregate each table first, and reconcile the total with a number I trust, like the finance report." },
   { track: "ai-data", free: true, level: "Common",
-    q: "Explain statistical significance in an A/B test to a marketing manager.",
-    testing: "Turning statistics into business language.",
-    a: "\"It tells us how likely it is that the difference we see is just luck. At 95% significance, if there were really no difference, we'd see a result this big less than 5% of the time.\" I'd add that significance isn't the same as importance — a tiny lift can be significant with lots of traffic but not worth the effort." },
+    q: "A marketing manager says: 'The AI tool says Variant B won, so let's launch it.' What do you ask before agreeing?",
+    a: "How many visitors and conversions each variant had, how long the test ran, and whether anything else changed during it. If the sample is big enough and the result is significant, I agree, and we keep monitoring after launch." },
   { track: "ai-data", free: false, level: "Technical",
-    q: "What is cohort analysis and when would you use it?",
-    testing: "Core analytics concepts for growth.",
-    a: "Grouping customers by when they started — usually first-purchase month — and tracking their behaviour over time. It separates 'are we keeping customers better?' from 'did we just acquire more?'. I use it to check retention after product or pricing changes, and to estimate LTV for CAC decisions." },
-  { track: "ai-data", free: false, level: "Technical",
-    q: "How would you prepare a Power BI model so AI features like Copilot give reliable answers?",
-    testing: "Modern BI skills.",
-    a: "A clean star schema, business-friendly names, descriptions on tables, columns and measures, and key metrics defined once as measures so AI doesn't invent its own. I'd hide technical columns, set correct data types and formats, and keep a set of 'golden questions' with known answers to test after every change." },
+    q: "Leadership asks Copilot in Power BI 'What's our CAC?' and gets three different answers on three days. How do you fix it?",
+    a: "Define CAC once as a measure, with a clear name and description, and hide the raw columns people were dividing themselves. Then test a set of known questions after every model change." },
   { track: "ai-data", free: false, level: "Common",
-    q: "What data would you never paste into a public AI tool?",
-    testing: "Data privacy awareness.",
-    a: "Personal data — names, phone numbers, emails, IDs — and confidential business data like unreleased financials, pricing or contracts, unless the tool is approved by the company with the right data protections. When I need AI help, I share the schema and a few anonymised or synthetic rows instead of the real data." }
+    q: "You're asked 'Why did sales drop last month?' with only 2 hours to answer. How do you approach it?",
+    a: "Clarify what decision depends on the answer, then break the drop down: by region, channel, product, and volume vs price. AI helps me write the queries fast. I'd present the one or two biggest drivers and what I'd check next." },
+  { track: "ai-data", free: false, level: "Leadership",
+    q: "Your team now uses AI for most analysis. How do you make sure the numbers can still be trusted?",
+    a: "A short checklist for every analysis: reconcile totals with a trusted source, sense-check the size of changes, and document how the result was produced. Plus clear rules on what data can go into which AI tools." }
 ];
 
 /* ---------------------------------------------------------------------
@@ -1057,6 +1375,7 @@ const FEATURED_VIDEOS = [
   const icons = () => { try { lucide.createIcons(); } catch (e) {} };
   const fmtDate = d => new Date(d + 'T00:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
 
+  const JM = typeof JOB_MAP !== 'undefined' ? JOB_MAP : {};
   const CFG = SITE_CONFIG, TR = TRACKS, LESSON_LIST = LESSONS, EX = EXERCISES, QA = INTERVIEW_QA, COURSE_CFG = COURSE;
   const NEWS_LIST = NEWS.slice().sort((a, b) => b.date.localeCompare(a.date));
   const YT_HANDLE = (CFG.YOUTUBE_URL || '').split('/').pop() || '@datawithTracy';
@@ -1339,6 +1658,27 @@ const FEATURED_VIDEOS = [
       </div>`;
   }
 
+  function renderJobMap() {
+    const m = JM[currentTrack];
+    $('#jobmap').classList.toggle('hidden', !m);
+    $('#jobmapLink').classList.toggle('hidden', !m);
+    if (!m) return;
+    $('#jobmapIntro').textContent = m.intro;
+    $('#jobmapRows').innerHTML = m.areas.map(r => `
+      <div class="grid grid-cols-1 md:grid-cols-[1.1fr_1.5fr_1.5fr] gap-2 md:gap-6 px-6 sm:px-8 py-5">
+        <p class="font-display text-base font-bold text-forest">${r.area}</p>
+        <p class="text-[15px] text-muted leading-relaxed"><span class="md:hidden font-semibold text-leaf-dark">AI: </span>${r.ai}</p>
+        <p class="text-[15px] text-forest leading-relaxed"><span class="md:hidden font-semibold text-saffron-ink">You: </span>${r.human}</p>
+      </div>`).join('');
+    const c = C(currentTrack);
+    $('#jobmapExpand').innerHTML = m.expand.map(x => `
+      <div class="p-6 rounded-2xl ${c.tint}">
+        <span class="w-10 h-10 rounded-xl bg-white ${c.ink} flex items-center justify-center"><i data-lucide="trending-up" class="w-5 h-5"></i></span>
+        <p class="mt-4 font-display text-lg font-bold text-forest leading-snug">${x.title}</p>
+        <p class="mt-1.5 text-[15px] text-muted leading-relaxed">${x.text}</p>
+      </div>`).join('');
+  }
+
   function renderLessons() {
     const key = currentTrack, c = C(key), { lessons } = trackData(key);
     $('#lessonList').innerHTML = lessons.map((l, i) => {
@@ -1351,7 +1691,12 @@ const FEATURED_VIDEOS = [
         </summary>
         <div class="px-5 sm:px-6 pb-7 sm:pl-[5.25rem]">
           <p class="text-[15px] text-muted leading-relaxed max-w-prose">${l.intro}</p>
-          <ul class="mt-5 space-y-3">${l.points.map(p => `<li class="flex items-start gap-3 text-[15px] text-forest leading-relaxed"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 ${c.ink}"></i><span>${p}</span></li>`).join('')}</ul>
+          ${(l.aiDoes || l.youDo) ? `<div class="mt-5 grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="p-4 rounded-2xl bg-paper border border-line"><p class="text-sm font-semibold text-forest flex items-center gap-1.5"><i data-lucide="sparkles" class="w-4 h-4 text-leaf"></i>AI does</p><ul class="mt-2 space-y-1.5 text-sm text-muted leading-relaxed">${(l.aiDoes || []).map(x => `<li>${x}</li>`).join('')}</ul></div>
+            <div class="p-4 rounded-2xl bg-paper border border-line"><p class="text-sm font-semibold text-forest flex items-center gap-1.5"><i data-lucide="user-round" class="w-4 h-4 text-saffron-ink"></i>You do</p><ul class="mt-2 space-y-1.5 text-sm text-muted leading-relaxed">${(l.youDo || []).map(x => `<li>${x}</li>`).join('')}</ul></div>
+          </div>
+          <p class="mt-6 text-sm font-semibold text-forest">How to do it with AI</p>` : ''}
+          <ul class="mt-3 space-y-3">${l.points.map(p => `<li class="flex items-start gap-3 text-[15px] text-forest leading-relaxed"><i data-lucide="check" class="w-5 h-5 mt-0.5 shrink-0 ${c.ink}"></i><span>${p}</span></li>`).join('')}</ul>
           ${l.tryThis ? `<div class="mt-6 p-5 rounded-2xl bg-saffron-soft"><p class="text-sm font-semibold text-saffron-ink">Try this today</p><p class="mt-1 text-[15px] text-forest leading-relaxed">${l.tryThis}</p></div>` : ''}
           ${vid ? `<a href="${vid}" target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm font-semibold text-forest hover:text-leaf-dark"><span class="w-7 h-7 rounded-full bg-[#FF0033] text-white flex items-center justify-center"><i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i></span>Watch related videos on YouTube</a>` : ''}
         </div>
@@ -1361,18 +1706,29 @@ const FEATURED_VIDEOS = [
 
   function renderExercises() {
     const key = currentTrack, { exs } = trackData(key), open = isOpen(key);
-    $('#exerciseGrid').innerHTML = exs.map(x => {
+    const doneN = exs.filter(x => done.has(x.id)).length;
+    const nextIdx = exs.findIndex(x => !done.has(x.id));
+    $('#exerciseProgress').innerHTML = exs.length ? `
+      <div class="flex items-center gap-4">
+        <div class="flex-1 h-2 rounded-full bg-sage overflow-hidden"><div class="h-full bg-leaf rounded-full transition-all" style="width:${Math.round(doneN / exs.length * 100)}%"></div></div>
+        <span class="text-sm font-semibold text-forest whitespace-nowrap">${doneN} of ${exs.length} done</span>
+      </div>` : '';
+    $('#exerciseGrid').innerHTML = exs.map((x, i) => {
       const locked = !x.free && !open;
-      const status = locked ? '<span class="inline-flex items-center gap-1 text-xs font-semibold text-saffron-ink"><i data-lucide="lock" class="w-3.5 h-3.5"></i>Members</span>'
-        : done.has(x.id) ? '<span class="inline-flex items-center gap-1 text-xs font-semibold text-leaf-dark"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>Done</span>'
+      const isNext = i === nextIdx;
+      const status = done.has(x.id) ? '<span class="inline-flex items-center gap-1 text-xs font-semibold text-leaf-dark"><i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>Done</span>'
+        : locked ? '<span class="inline-flex items-center gap-1 text-xs font-semibold text-saffron-ink"><i data-lucide="lock" class="w-3.5 h-3.5"></i>Members</span>'
+        : isNext ? '<span class="px-2 py-0.5 rounded-full bg-saffron text-forest text-xs font-bold">Up next</span>'
         : `<span class="text-xs font-semibold text-leaf-dark">${x.free ? 'Free' : 'Unlocked'}</span>`;
-      return `<button data-ex="${x.id}" class="text-left bg-white rounded-2xl p-6 border border-line flex flex-col hover:border-forest/40 hover:shadow-lift transition">
-        <div class="flex items-center justify-between gap-3">${pill(x.level)}${status}</div>
-        <h3 class="mt-4 font-display text-lg font-bold text-forest leading-snug">${x.title}</h3>
+      return `<button data-ex="${x.id}" class="text-left bg-white rounded-2xl p-6 border ${isNext && !locked ? 'border-forest shadow-lift' : 'border-line'} flex flex-col hover:border-forest/40 hover:shadow-lift transition">
+        <div class="flex items-center justify-between gap-3"><span class="text-sm font-semibold text-muted">Exercise ${i + 1} of ${exs.length}</span>${status}</div>
+        <h3 class="mt-3 font-display text-lg font-bold text-forest leading-snug">${x.title}</h3>
         <p class="mt-2 text-sm text-muted leading-relaxed">${x.scenario}</p>
-        <div class="mt-auto pt-5 flex items-center justify-between text-sm">
+        <div class="mt-auto pt-5 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+          ${pill(x.level)}
           <span class="inline-flex items-center gap-1.5 text-muted"><i data-lucide="clock" class="w-4 h-4"></i>${x.minutes} min</span>
-          <span class="font-semibold ${locked ? 'text-saffron-ink' : 'text-forest'}">${locked ? 'Unlock free' : 'Start exercise'}</span>
+          ${x.file ? `<span class="inline-flex items-center gap-1.5 text-muted"><i data-lucide="file-down" class="w-4 h-4"></i>Data file</span>` : ''}
+          <span class="ml-auto font-semibold ${locked ? 'text-saffron-ink' : 'text-forest'}">${locked ? 'Unlock free' : done.has(x.id) ? 'Review' : 'Start'}</span>
         </div></button>`;
     }).join('') || '<p class="text-muted">Exercises are on the way.</p>';
   }
@@ -1385,15 +1741,15 @@ const FEATURED_VIDEOS = [
         <summary class="p-5 sm:p-6 flex items-start gap-4">
           <span class="shrink-0 mt-0.5 w-9 h-9 rounded-full ${c.tint} ${c.ink} flex items-center justify-center"><i data-lucide="message-circle-question" class="w-5 h-5"></i></span>
           <span class="flex-1">
-            <span class="block font-display text-lg font-bold text-forest leading-snug">${q.q}</span>
+            <span class="block text-xs font-semibold text-muted mb-1">Scenario</span><span class="block font-display text-lg font-bold text-forest leading-snug">${q.q}</span>
             <span class="mt-2 flex flex-wrap items-center gap-2">${pill(q.level || 'Common')}${locked ? '<span class="inline-flex items-center gap-1 text-xs font-semibold text-saffron-ink"><i data-lucide="lock" class="w-3.5 h-3.5"></i>Answer for members</span>' : ''}</span>
           </span>
           <i data-lucide="chevron-down" class="chev w-5 h-5 text-muted mt-2"></i>
         </summary>
         <div class="px-5 sm:px-6 pb-6 sm:pl-[4.75rem]">
           ${q.testing ? `<p class="text-sm text-muted"><b class="text-forest">What they're testing:</b> ${q.testing}</p>` : ''}
-          <div class="relative mt-4">
-            <div class="p-5 rounded-2xl ${c.tint} ${locked ? 'locked-blur' : ''}"><p class="text-sm font-semibold ${c.ink}">Model answer</p><p class="mt-1 text-[15px] text-forest leading-relaxed">${q.a}</p></div>
+          <div class="relative ${q.testing ? 'mt-4' : ''}">
+            <div class="p-5 rounded-2xl ${c.tint} ${locked ? 'locked-blur' : ''}"><p class="text-sm font-semibold ${c.ink}">Sample answer</p><p class="mt-1 text-[15px] text-forest leading-relaxed">${q.a}</p></div>
             ${locked ? `<div class="absolute inset-0 flex items-center justify-center"><a href="#unlock" class="btn btn-primary shadow-lift">Register free to read the answer</a></div>` : ''}
           </div>
         </div>
@@ -1427,33 +1783,84 @@ const FEATURED_VIDEOS = [
     openExercise(x);
   });
   const tableHTML = d => d ? `<table><tr>${d.columns.map(x => `<th>${x}</th>`).join('')}</tr>${d.rows.map(r => `<tr>${r.map(x => `<td>${x}</td>`).join('')}</tr>`).join('')}</table>` : '';
+
+  // Download an exercise's data file (made in the browser, no server needed)
+  function downloadFile(file) {
+    const isCsv = /\.csv$/i.test(file.name);
+    const blob = new Blob([(isCsv ? '\ufeff' : '') + file.text], { type: isCsv ? 'text/csv;charset=utf-8' : 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a'); a.href = url; a.download = file.name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+  // Preview: first rows of a CSV as a table, or the start of a text file
+  function filePreview(file) {
+    const lines = file.text.trim().split('\n');
+    if (/\.csv$/i.test(file.name)) {
+      const rows = lines.slice(0, 7).map(l => l.split(','));
+      const more = lines.length - 7;
+      return tableHTML({ columns: rows[0], rows: rows.slice(1) }) + (more > 0 ? `<p class="text-sm text-muted">+ ${more} more row${more > 1 ? 's' : ''} in the file</p>` : '');
+    }
+    return `<pre>${lines.slice(0, 14).join('\n').replace(/</g, '&lt;')}${lines.length > 14 ? '\n…' : ''}</pre>`;
+  }
+
   function openExercise(x) {
     ga('exercise_open', { exercise_id: x.id, track: x.track });
+    const list = EX.filter(e => e.track === x.track);
+    const idx = list.indexOf(x), next = list[idx + 1];
     const isDone = done.has(x.id);
+    const rowsN = x.file && /\.csv$/i.test(x.file.name) ? x.file.text.trim().split('\n').length - 1 : 0;
     $('#exerciseBody').innerHTML = `
-      <div class="flex flex-wrap items-center gap-2 pr-10">${badge(x.track)}${pill(x.level)}<span class="text-sm text-muted">About ${x.minutes} min</span></div>
+      <div class="flex flex-wrap items-center gap-2 pr-10">${badge(x.track)}<span class="text-sm font-semibold text-muted">Exercise ${idx + 1} of ${list.length}</span>${pill(x.level)}<span class="text-sm text-muted">About ${x.minutes} min</span></div>
       <h2 class="mt-4 text-2xl sm:text-3xl font-extrabold text-forest leading-tight">${x.title}</h2>
-      <div class="rich text-[15px] text-forest mt-4">
-        <p><b>Scenario.</b> ${x.scenario}</p>
-        ${x.data ? `<h3 class="mt-6 font-display text-base font-bold">Data</h3>${tableHTML(x.data)}` : ''}
-        <h3 class="mt-6 font-display text-base font-bold">Your tasks</h3>
+      <div class="rich text-[15px] text-forest mt-4"><p>${x.scenario}</p></div>
+
+      ${x.file ? `<div class="mt-6 p-5 rounded-2xl bg-sage/60 border border-leaf/20">
+        <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+          <span class="w-11 h-11 rounded-xl bg-white text-leaf-dark flex items-center justify-center shrink-0"><i data-lucide="file-spreadsheet" class="w-5 h-5"></i></span>
+          <span class="flex-1"><b class="block text-forest">${x.file.name}</b><span class="text-sm text-muted">${rowsN ? rowsN + ' rows · opens in Excel or Google Sheets' : 'Open in any text or SQL editor'}</span></span>
+          <button id="downloadData" class="btn btn-primary"><i data-lucide="download" class="w-4 h-4"></i>Download data</button>
+        </div>
+        <details class="mt-4"><summary class="text-sm font-semibold text-forest">Preview the data</summary><div class="rich mt-2">${filePreview(x.file)}</div></details>
+      </div>` : (x.data ? `<div class="rich mt-6">${tableHTML(x.data)}</div>` : '')}
+
+      <div class="rich text-[15px] text-forest mt-6">
+        <h3 class="font-display text-base font-bold">Your tasks</h3>
         <ol class="list-decimal pl-5 space-y-1.5 mt-2">${x.tasks.map(tk => `<li>${tk}</li>`).join('')}</ol>
         ${x.hints && x.hints.length ? `<details class="mt-5 p-4 rounded-xl bg-saffron-soft"><summary class="text-sm font-semibold text-saffron-ink">Show a hint</summary><ul class="list-disc pl-5 mt-2 space-y-1 text-sm">${x.hints.map(h => `<li>${h}</li>`).join('')}</ul></details>` : ''}
       </div>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <button id="showSolution" class="btn btn-primary">Show solution</button>
-        <button id="markDone" class="btn ${isDone ? 'bg-sage text-forest' : 'btn-outline'}">${isDone ? 'Completed' : 'Mark as done'}</button>
+
+      <div class="mt-8 pt-6 border-t border-line">
+        <p id="stepNote" class="text-sm text-muted">${isDone ? 'You finished this exercise.' : 'Work on it yourself first. When you are ready, check the answer.'}</p>
+        <div class="mt-4 flex flex-wrap gap-3">
+          <button id="showSolution" class="btn ${isDone ? 'btn-outline' : 'btn-primary'}"><i data-lucide="eye" class="w-4 h-4"></i>View answer</button>
+          <button id="markDone" class="btn btn-primary ${isDone ? 'hidden' : 'hidden'}"><i data-lucide="check" class="w-4 h-4"></i>Mark as done</button>
+          <button id="nextEx" class="btn btn-saffron ${isDone ? '' : 'hidden'}">${next ? 'Next exercise <i data-lucide="arrow-right" class="w-4 h-4"></i>' : 'All exercises done <i data-lucide="party-popper" class="w-4 h-4"></i>'}</button>
+        </div>
       </div>
       <div id="solutionBox" class="hidden mt-6 p-5 sm:p-6 rounded-2xl bg-paper border border-line">
-        <h3 class="font-display text-base font-bold text-forest">Worked solution</h3>
+        <h3 class="font-display text-base font-bold text-forest">Answer</h3>
         <div class="rich text-[15px] text-forest">${x.solution}</div>
       </div>`;
     const m = $('#exerciseModal'); m.classList.remove('hidden'); m.classList.add('flex'); m.scrollTop = 0; document.body.classList.add('modal-open');
-    $('#showSolution').onclick = () => { $('#solutionBox').classList.remove('hidden'); $('#showSolution').classList.add('hidden'); ga('solution_view', { exercise_id: x.id }); };
+
+    if (x.file) $('#downloadData').onclick = () => { downloadFile(x.file); ga('exercise_download', { exercise_id: x.id }); };
+    $('#showSolution').onclick = () => {
+      $('#solutionBox').classList.remove('hidden'); $('#showSolution').classList.add('hidden');
+      if (!done.has(x.id)) { $('#markDone').classList.remove('hidden'); $('#stepNote').textContent = 'Compare with your answer, then mark the exercise as done.'; }
+      ga('solution_view', { exercise_id: x.id });
+    };
     $('#markDone').onclick = () => {
-      done.has(x.id) ? done.delete(x.id) : (done.add(x.id), ga('exercise_complete', { exercise_id: x.id }));
-      store.set('dwt_done', JSON.stringify([...done]));
-      renderExercises(); renderTrackHead(); openExercise(x);
+      done.add(x.id); store.set('dwt_done', JSON.stringify([...done]));
+      ga('exercise_complete', { exercise_id: x.id });
+      renderExercises(); renderTrackHead(); icons();
+      $('#markDone').classList.add('hidden'); $('#nextEx').classList.remove('hidden');
+      $('#stepNote').textContent = next ? 'Done! Ready for the next one?' : 'You finished every exercise in this track. New ones are added regularly.';
+    };
+    $('#nextEx').onclick = () => {
+      if (!next) { closeModal(); return; }
+      if (!next.free && !isOpen(next.track)) { closeModal(); goUnlock(); return; }
+      openExercise(next);
     };
     icons();
     setTimeout(() => $('#exerciseModal [data-close-modal]').focus(), 50);
@@ -1472,8 +1879,8 @@ const FEATURED_VIDEOS = [
   // Sticky sub-nav highlight
   window.addEventListener('scroll', () => {
     if (!currentTrack) return;
-    let cur = 'learn';
-    ['learn', 'practice', 'interview', 'unlock'].forEach(id => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 160) cur = id; });
+    let cur = JM[currentTrack] ? 'jobmap' : 'learn';
+    ['jobmap', 'learn', 'practice', 'interview', 'unlock'].forEach(id => { const s = document.getElementById(id); if (s && s.getBoundingClientRect().top < 160) cur = id; });
     $$('.subnav a').forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
   }, { passive: true });
 
@@ -1504,7 +1911,7 @@ const FEATURED_VIDEOS = [
     Object.values(COLORS).forEach(c => hero.classList.remove(c.tint));
     hero.classList.add(C(key).tint);
     document.title = `${TR[key].title} | Data With Tracy`;
-    renderHeader(); renderLessons(); renderOtherTracks(); renderTrackDynamic();
+    renderHeader(); renderJobMap(); renderLessons(); renderOtherTracks(); renderTrackDynamic();
     $('#subscribeBoxTrack').innerHTML = subscribeFormHTML('track-' + key);
     window.scrollTo(0, 0);
     window.dispatchEvent(new Event('scroll'));
